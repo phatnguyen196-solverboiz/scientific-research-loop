@@ -1,6 +1,6 @@
-# Đối chiếu chỉ tiêu đã đăng ký với bản thảo
+# Cross-check registered outcomes against the manuscript
 
-Sau khi sinh `claim-map.json`, dùng `scripts/audit_outcomes.py` để đối chiếu từng chỉ tiêu với biên nhận xác nhận, số đo và vị trí trong bài. Một giá trị từ vòng phát triển hoặc một lần chạy khác sẽ không đáp ứng yêu cầu cho chỉ tiêu xác nhận. Kết quả âm được ghi cùng ngưỡng đã đăng ký và cờ đạt/trượt. Nếu tập xác nhận chưa mở hoặc hỏng kỹ thuật, hồ sơ ghi lý do và trạng thái chưa đo được.
+After generating `claim-map.json`, use `scripts/audit_outcomes.py` to match each outcome to the confirmation receipt, measured values, and manuscript location. Development results or results from a different run do not satisfy confirmation endpoints. Report negative outcomes with their registered threshold and pass/fail status. If the confirmation split was not opened or a technical failure prevented measurement, record the reason and mark it as unmeasured.
 
 ~~~sh
 python skills/scientific-research-loop/scripts/audit_outcomes.py \
@@ -9,9 +9,9 @@ python skills/scientific-research-loop/scripts/audit_outcomes.py \
   --out runs/outcome-review.json
 ~~~
 
-- Chỉ tiêu chính lấy trực tiếp từ `gates` trong giao thức đã khóa. Đăng ký chỉ tiêu phụ mới trong `reporting_endpoints` trước khi khóa. Mỗi mục có `id`, `condition`, `metric`, `stat` và `unit`.
-- Với giao thức cũ đã mô tả chỉ tiêu bằng văn bản, có thể đối chiếu bằng một tài liệu crosswalk gắn hash giao thức và vị trí câu khai báo. Ghi rõ thao tác ánh xạ diễn ra sau nghiên cứu. Ví dụ trong repo ánh xạ kiểm tra xung liền kề, chuỗi thiên văn và phép bỏ bước làm trơn. Các ngưỡng định lượng chính của nghiên cứu đã có sẵn trong giao thức gốc.
-- Khi bỏ chỉ tiêu phụ đã đo vì một lý do thực tế, `--dispositions` nhận tệp JSON ánh xạ ID sang lý do cụ thể. Hồ sơ ghi việc bỏ cùng lý do. Chỉ tiêu chính đã đo cần có vị trí trong bài. Xử lý nguyên nhân khi không tìm thấy chỉ tiêu trong đầu ra của evaluator.
-- Đọc `outcome-audit.json` cùng bài. Hồ sơ kỹ thuật xác minh thông số và số liệu. Người phản biện kiểm tra xem phần văn bản diễn giải đúng kết quả và các lựa chọn thống kê phù hợp thiết kế hay chưa.
+- Primary outcomes come directly from `gates` in the frozen protocol. Register new secondary outcomes in `reporting_endpoints` before freezing. Each entry includes `id`, `condition`, `metric`, `stat`, and `unit`.
+- For an older protocol that described endpoints in prose, use a crosswalk that associates the protocol hash with the declaration's location. Disclose that mapping happened after the study. The repository example maps adjacent impulses, the astronomical series, and the removal of smoothing. Its primary quantitative thresholds are in the original protocol.
+- To omit a measured secondary endpoint for a practical reason, supply a JSON file to `--dispositions` that maps the ID to the specific reason. The record includes both the omission and the reason. Measured primary endpoints require a manuscript location. Investigate missing evaluator outputs.
+- Read `outcome-audit.json` alongside the paper. The technical record verifies settings and numbers. Reviewers still need to judge whether the prose interprets results correctly and the statistical choices fit the design.
 
-Mẫu lập báo cáo giữ cả các kết quả phụ và các trường hợp chưa đo. [Nghiên cứu đối chiếu giao thức với bài công bố của Chan và cộng sự](https://jamanetwork.com/journals/jama/fullarticle/198809)
+The reporting example retains secondary results and unmeasured cases. [Chan et al. on comparing protocols and publications](https://jamanetwork.com/journals/jama/fullarticle/198809)

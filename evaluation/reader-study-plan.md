@@ -1,21 +1,21 @@
-# Đề cương đánh giá hình với người đọc
+# Reader study plan for scientific figures
 
-Mục tiêu là ước lượng tác động của bộ hình kèm kiểm tra và bảng truy nguyên lên khả năng diễn giải hoặc kiểm chứng bằng chứng. Các kiểm thử phần mềm trong repo tạo lỗi đã biết và kiểm tra đầu ra. Đề cương này dành cho đánh giá trên người đọc thật.
+The study estimates how figures with validation checks and traceability records affect readers' ability to interpret or verify evidence. The repository's software tests introduce known faults and check the output. This plan is for evaluation with actual readers.
 
-## Giả thuyết và đối chứng
+## Hypotheses and comparator
 
-So sánh hình xuất theo quy trình v0.2.0 với hình và hồ sơ truy nguyên theo v0.4.0. Cùng dữ liệu, câu hỏi, độ rộng, loại hình và chất lượng trình bày cơ bản ở hai nhóm. Chốt bộ tài liệu trước khi tuyển người. Có hai câu hỏi riêng. Hình có sử dụng thang và chú thích đã rà có giúp diễn giải đúng hướng, độ lớn và loại bất định không? Hồ sơ theo panel có giúp truy về đúng lần chạy, điều kiện và dòng dữ liệu không? Phân tích hai câu hỏi theo cùng kế hoạch chia nhóm, với một chỉ tiêu chính và một chỉ tiêu phụ.
+Compare figures generated with the v0.2.0 workflow against figures and traceability records from v0.4.0. Match data, questions, display width, figure type, and basic presentation quality across arms. Freeze the materials before recruitment. Ask two separate questions: do reviewed scales and captions improve interpretation of effect direction, magnitude, and uncertainty type? Do per-panel records help readers recover the correct run, condition, and data rows? Use the same assignment plan for both, with one primary and one secondary endpoint.
 
-## Đối tượng, tài liệu và chỉ tiêu
+## Participants, materials, and endpoints
 
-- Đơn vị phân nhóm là từng người đọc. Phân ngẫu nhiên song song, phân tầng theo kinh nghiệm đọc bài hoặc theo ngành nếu quy mô cho phép. Mỗi người đọc nhiều hình nhưng chỉ xem một phiên bản của từng ca. Xáo thứ tự. Dùng câu hỏi và tài liệu từ các tình huống giữ riêng khi xây dựng phần mềm.
-- **Chỉ tiêu chính** là tỷ lệ trả lời đúng câu hỏi kiểm chứng theo từng người. Đáp án phải xác định đúng lần chạy, điều kiện và thống kê khi ba trường đó xuất hiện trong câu hỏi. Hai người chấm sử dụng đáp án đã khóa và mã nhóm ẩn. Ghi cách hòa giải bất đồng.
-- **Chỉ tiêu phụ** gồm hiểu đúng hướng hiệu ứng và loại khoảng, thời gian tìm bằng chứng, tỷ lệ cảnh báo sai ở ảnh được phép dùng lại và tỷ lệ lỗi bị bỏ sót. Tách lỗi số thật sai nguồn, sai đơn vị, thu hẹp miền hiển thị, ảnh lật/xoay và ảnh cắt hoặc đổi sáng. Giữ cả ca hợp lệ và ca khó phân định.
+- Randomize individual readers to parallel arms. Stratify by reading experience or discipline if the sample allows. Each person reads multiple figures but sees only one version of each case. Shuffle the order. Use questions and materials held out from software development.
+- The **primary endpoint** is each reader's proportion of correct verification answers. If the question calls for run, condition, and statistic, all three must be correct. Two graders use a frozen key and masked arm codes. Document disagreement resolution.
+- **Secondary endpoints** include correct interpretation of effect direction and interval type, time to locate evidence, false alerts on legitimately reused images, and missed-error rate. Distinguish genuine values attributed to the wrong source, wrong units, restricted display ranges, flipped or rotated images, and cropped or brightness-adjusted images. Include valid and ambiguous cases.
 
-## Phân tích và liêm chính
+## Analysis and integrity
 
-Thực hiện pilot với hình khác để ước lượng độ biến thiên, thời gian và tỷ lệ bỏ dở. Dùng độ chính xác cần đạt của khoảng ước lượng, hoặc mức cải thiện tối thiểu có ý nghĩa, để chốt số người và số hình trước khi mở tập đánh giá. Phân tích ở cấp người đọc. Nếu dùng mô hình theo từng câu hỏi, xét cụm theo người và theo hình. Báo độ chênh tỷ lệ đúng và khoảng bất định, kết quả phụ, lỗi thiếu và mọi sai khác với đề cương. Khi đánh giá cả hình lẫn hồ sơ cùng lúc, diễn giải theo tác động của gói. Một thiết kế nhân tố có thể tách tác động từng phần trong nghiên cứu tiếp theo.
+Pilot with different figures to estimate variability, completion time, and dropout. Use desired interval precision or the minimum meaningful improvement to choose reader and figure counts before opening the evaluation set. Analyze at the reader level. If modeling question-level outcomes, account for clustering by person and figure. Report the difference in accuracy and its uncertainty interval, secondary outcomes, missing data, and departures from the plan. When figures and records are evaluated together, interpret the result as an effect of the package. A factorial design could separate the components in a follow-up.
 
-Hoàn tất các yêu cầu xem xét đạo đức, đồng thuận và lưu trữ dữ liệu trước khi tuyển người. Ghi phiên bản bộ tài liệu, randomization, tiêu chí loại, đáp án, cách xử lý bỏ dở, cỡ mẫu, dừng và cách phân tích vào hồ sơ có thời điểm độc lập trước đánh giá. Khi chia sẻ, dùng dữ liệu và đáp án có quyền chia sẻ.
+Complete ethics review, consent, and data-storage requirements before recruiting. Record the material versions, randomization, exclusion criteria, answer key, handling of dropout, sample size, stopping rules, and analysis in an independently timestamped record before evaluation. Share materials and answers only where you have the rights.
 
-Phương pháp đánh giá cách mã hóa biểu đồ có tiền lệ trong các thực nghiệm về nhận thức đồ họa và diễn giải bất định. [Heer và Bostock](https://idl.uw.edu/papers/crowdsourcing-graphical-perception) · [Correll và Gleicher](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214189/)
+Experiments on graphical perception and uncertainty interpretation provide precedent for evaluating visual encodings. [Heer and Bostock](https://idl.uw.edu/papers/crowdsourcing-graphical-perception) · [Correll and Gleicher](https://pmc.ncbi.nlm.nih.gov/articles/PMC6214189/)

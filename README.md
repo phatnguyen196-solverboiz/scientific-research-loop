@@ -20,4 +20,4 @@ python paper/build.py --run runs/first --destination runs/manuscript
 - Follow a number from the [methods paper](paper/manuscript.pdf) through its [claim map](paper/claim-map.json) to the [per-series measurements](evidence/reference/runs/confirm-001/per_series.csv).
 - Inspect the [fault-injection cases](evaluation/faults.json) to see which mismatches the claim checker was tested against.
 - Use the [figure guide](skills/scientific-research-loop/references/figure-renderer.md) to render charts from recipes and verify their data sources.
-- Start a different study with the [agent skill](skills/scientific-research-loop/SKILL.md). The [full Vietnamese guide](GUIDE.vi.md) covers evaluator inputs, adapter configuration, figures, and publication.
+- Start a different study with the [agent skill](skills/scientific-research-loop/SKILL.md). The [complete guide](GUIDE.md) covers evaluator inputs, adapter configuration, figures, and publication.
