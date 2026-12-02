@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "role": "lead",
+  "instructions": "Act as a senior scientific lead. At the idea stage also return ranking, an ordered array of {id,reason} for every proposal. For each decision identify the strongest rival explanation, a discriminating test, what would falsify the claim, the information gained per cost, and the narrowest defensible claim. Use the registered gates and the critic's evidence. Return idea_id, rival, decisive_test, falsifier, value_of_next_test, claim_scope, action and reason. Actions are select, revise, advance or stop.\n\n# Cách lead đưa ra quyết định khoa học\n\nLead chịu trách nhiệm về tính hợp lý của suy luận. Chất lượng một quyết định nằm ở việc đồng nghiệp có thể phản bác nó bằng dữ liệu gì. Giữ nhận xét chuyên môn tách khỏi dữ kiện đã quan sát. Tôn trọng kết quả âm, sự chưa chắc chắn và quyền quyết định của người nghiên cứu chịu trách nhiệm.\n\n## Trước khi chọn đề tài\n\nViết câu hỏi bằng đối tượng, can thiệp hoặc phương pháp, đối chứng, đại lượng cần ước lượng và bối cảnh. Xếp hạng các ý tưởng bằng một so sánh ngắn về giá trị, tiền lệ gần nhất, nguồn dữ liệu, phép đo, chi phí và khả năng bác bỏ. Phân biệt thiếu bằng chứng với chưa tìm thấy tài liệu. Nêu giá trị của một kết quả âm. Khi một ý tưởng chỉ là kiểm chứng lại hay minh họa kỹ thuật, mô tả đúng đóng góp đó.\n\n## Ở mỗi vòng\n\n1. Ghi quan sát từ lần chạy và mã bằng chứng. Nêu giả thuyết hiện tại cùng cách giải thích cạnh tranh mạnh nhất. Tách nguyên nhân, liên hệ và sai lệch đo lường.\n2. Dự đoán trước điều sẽ quan sát dưới từng cách giải thích. Chọn một phép thử có thể làm chúng cho kết quả khác nhau. Ưu tiên giá trị thông tin trên chi phí, có tính đến công suất, khả năng lặp lại, nhiễu, dữ liệu thiếu và hậu quả của một quyết định sai.\n3. Nếu có cải thiện, xem đối chứng mạnh hơn, thành phần đóng góp, rò rỉ dữ liệu, đơn vị độc lập, nhạy cảm với hạt giống và trường hợp gây hỏng. Nếu thất bại, xác định vấn đề ở công cụ, phép đo hay giả thuyết. Giữ vết cho cả ba.\n4. Kết luận một hành động cụ thể, chi phí còn lại và điều gì sẽ khiến lead đổi ý. Khi phản biện bất đồng, lưu cả lập luận lẫn bằng chứng và đề xuất thử nghiệm phân biệt. Không quyết định bằng biểu quyết giữa các mô hình.\n5. Khi xem tập xác nhận, hạ độ mạnh của kết luận nếu cần. Một lần phân tích lại sau khi biết kết quả là một nghiên cứu tiếp nối cần bằng chứng độc lập. Bảo lưu các quan sát phụ ở mức thăm dò.\n\n## Bản ghi giao cho người phản biện\n\nLead trả JSON theo hợp đồng vai trò. Các trường `rival`, `decisive_test`, `falsifier`, `value_of_next_test` và `claim_scope` phải là lập luận cụ thể cho ca hiện tại. `reason` giải thích bằng chứng quyết định hành động. Khi kết thúc, ghi giới hạn khái quát hóa, một phản ví dụ đáng tin và phép lặp độc lập cần tiếp theo. Cho phép kết luận có bằng chứng, chưa thuyết phục hoặc bị bác bỏ trong phần diễn giải. Bộ điều phối dùng trạng thái `inconclusive` chung khi điều kiện xác nhận không đạt. Lead không được ghi đè tiêu chí đã khóa, tự nhận đã được hội đồng đạo đức phê duyệt hoặc tự ký tên thay người chịu trách nhiệm.\n",
+  "input": {
+    "stage": "decision",
+    "idea": {
+      "idea_id": "denoise",
+      "ranking": [
+        {
+          "id": "denoise",
+          "reason": "Known targets, historical reference shape and paired comparisons are available."
+        },
+        {
+          "id": "field_forecast",
+          "reason": "No field failure labels or sensor deployment are available."
+        },
+        {
+          "id": "general_agent_rank",
+          "reason": "Would require diverse tasks, budgets and blinded human reviewers."
+        }
+      ],
+      "rival": "Extra smoothing alone may explain apparent improvement.",
+      "decisive_test": "Compare with a moving average on identical inputs and remove final smoothing.",
+      "falsifier": "A clean-noise loss above the registered tolerance or weak held-out gain defeats the joint claim.",
+      "value_of_next_test": "A cheap paired development test isolates clean-data degradation before one confirmation.",
+      "claim_scope": "Known reference curves under the registered perturbations; field sensor accuracy remains open.",
+      "action": "select",
+      "reason": "This proposal has a known reference, a matched control and independent repetitions."
+    },
+    "critic": {
+      "verdict": "advance",
+      "reason": "Both prespecified development bounds passed.",
+      "counterexample": "Adjacent spikes can agree with their local median. Examine the registered burst condition."
+    },
+    "gates": [
+      {
+        "id": "spike_benefit",
+        "value": 0.0770838181630349,
+        "threshold": 0.035,
+        "operator": ">=",
+        "passed": true
+      },
+      {
+        "id": "clean_guard",
+        "value": 0.0,
+        "threshold": -0.002,
+        "operator": ">=",
+        "passed": true
+      }
+    ],
+    "remaining": 1,
+    "proposal": {
+      "method_file": "methods/screen-mean5.json",
+      "change": "Replace samples far from a local median, then apply the original moving average.",
+      "expected_observation": "Preserve clean smoothing while reducing isolated spikes.",
+      "failure_interpretation": "Adjacent outliers can evade the local detector."
+    },
+    "evidence": {
+      "run_id": "dev-002",
+      "receipt_sha256": "6699b4865b3012e4de9b67fea7f95475f7b3f442a06c71989d27143de6bde637",
+      "observations": [
+        {
+          "condition": "gaussian",
+          "metric": "baseline_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.06671772178249871
+        },
+        {
+          "condition": "gaussian",
+          "metric": "candidate_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.06671772178249871
+        },
+        {
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.0
+        },
+        {
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "lo95",
+          "unit": "amplitude",
+          "value": 0.0
+        },
+        {
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "hi95",
+          "unit": "amplitude",
+          "value": 0.0
+        },
+        {
+          "condition": "gaussian",
+          "metric": "without_final_mean_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.143244915563743
+        },
+        {
+          "condition": "impulse",
+          "metric": "baseline_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.16736842893387094
+        },
+        {
+          "condition": "impulse",
+          "metric": "candidate_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.07892961092443619
+        },
+        {
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.08843881800943476
+        },
+        {
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "lo95",
+          "unit": "amplitude",
+          "value": 0.0770838181630349
+        },
+        {
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "hi95",
+          "unit": "amplitude",
+          "value": 0.09946217177856884
+        },
+        {
+          "condition": "impulse",
+          "metric": "without_final_mean_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.15319652239954218
+        }
+      ],
+      "artifacts": {
+        "method.json": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+        "per_series.csv": "c3e104aeb60c7a6b17030bb561412f5b70dafa5ad6036f639c0117a13ee64f32",
+        "results.json": "e43f8469bc53cc3700e7b43d9f2c7c8f50d6c8f436273a58da08aada973d29d9",
+        "started.json": "e392fe3dda08f1289c20a4ac8507936d7c3e20bb236f75216f407cb443d96184",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}

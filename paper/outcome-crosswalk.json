@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "ad7b828d07ac8fd567469f56aac0c9c38ca8541aa843c66e489b138a4f4b4d14",
+  "interpretation": "Narrative declarations in the already frozen v1 protocol are mapped after execution to exact report fields. This crosswalk gives the reader locations and does not create new prospectively registered numeric thresholds.",
+  "endpoints": [
+    {"id":"burst_sensitivity","declared_at":"/sensitivity","condition":"burst","metric":"mae_gain","stat":"mean","unit":"amplitude"},
+    {"id":"historical_reference_shape","declared_at":"/external","condition":"sunspots","metric":"mae_gain","stat":"mean","unit":"reference_sd"},
+    {"id":"impulse_smoothing_ablation","declared_at":"/sensitivity","condition":"impulse","metric":"without_final_mean_mae","stat":"mean","unit":"amplitude"},
+    {"id":"historical_shape_smoothing_ablation","declared_at":"/sensitivity","condition":"sunspots","metric":"without_final_mean_mae","stat":"mean","unit":"reference_sd"}
+  ]
+}

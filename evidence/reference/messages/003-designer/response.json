@@ -1,0 +1,8 @@
+{
+  "protocol_sha256": "ad7b828d07ac8fd567469f56aac0c9c38ca8541aa843c66e489b138a4f4b4d14",
+  "unit": "One independently seeded trace or noise realization.",
+  "baseline": "Centred five-point moving average with edge replication; common three-point trim at both ends.",
+  "threats": "Within-trace dependence, edge handling and tuning on confirmation.",
+  "split_policy": "Separate seed ranges. Use measured historical shape only during confirmation.",
+  "stop_rule": "Freeze the first candidate in the development sequence that passes both gates and receives an advance decision. Stop after three development trials or one confirmation."
+}

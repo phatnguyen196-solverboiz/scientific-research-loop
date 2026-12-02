@@ -1,0 +1,31 @@
+{
+  "ideas": [
+    {
+      "id": "denoise",
+      "question": "Can a selective impulse correction help without losing clean-data accuracy?",
+      "contribution": "A checkable workflow for paired signal restoration.",
+      "prior_evidence": "Existing work supports traceable research. Paired error attribution is the local case.",
+      "data": "Known targets, historical reference shape and paired comparisons are available.",
+      "feasibility": "Known targets, historical reference shape and paired comparisons are available.",
+      "falsifier": "A benefit under spikes disappears after applying the clean-data guard."
+    },
+    {
+      "id": "field_forecast",
+      "question": "Can the workflow forecast field sensor failures?",
+      "contribution": "Test transfer to naturally occurring faults.",
+      "prior_evidence": "Field fault labels and their collection process need a source review.",
+      "data": "No field failure labels or sensor deployment are available.",
+      "feasibility": "No field failure labels or sensor deployment are available.",
+      "falsifier": "Held-out sites fail to improve against a temporal baseline."
+    },
+    {
+      "id": "general_agent_rank",
+      "question": "Which research agent writes the best papers across fields?",
+      "contribution": "Compare research quality between agent systems.",
+      "prior_evidence": "A common task collection and independent judges need to be assembled.",
+      "data": "Would require diverse tasks, budgets and blinded human reviewers.",
+      "feasibility": "Would require diverse tasks, budgets and blinded human reviewers.",
+      "falsifier": "With matched budgets and blinding, rankings do not separate."
+    }
+  ]
+}

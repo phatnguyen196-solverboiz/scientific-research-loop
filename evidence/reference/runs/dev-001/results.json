@@ -1,0 +1,92 @@
+{
+  "run_id": "dev-001",
+  "split": "dev",
+  "method": "median5",
+  "candidate_sha256": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+  "observations": [
+    {
+      "condition": "gaussian",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.06671772178249871
+    },
+    {
+      "condition": "gaussian",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.08494876459334513
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": -0.018231042810846424
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": -0.01979691824033854
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": -0.016446435185357693
+    },
+    {
+      "condition": "gaussian",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.08494876459334513
+    },
+    {
+      "condition": "impulse",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.16736842893387094
+    },
+    {
+      "condition": "impulse",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.097420941137605
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.06994748779626596
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": 0.05939639514690575
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": 0.07986231244282999
+    },
+    {
+      "condition": "impulse",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.097420941137605
+    }
+  ]
+}

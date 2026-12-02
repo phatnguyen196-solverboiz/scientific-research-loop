@@ -1,0 +1,176 @@
+{
+  "run_id": "confirm-001",
+  "split": "confirm",
+  "method": "screen-mean5",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "observations": [
+    {
+      "condition": "gaussian",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.06787318750289491
+    },
+    {
+      "condition": "gaussian",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.06793820182057485
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": -6.501431767993672e-05
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": -0.0001633778217942903
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": 0.0
+    },
+    {
+      "condition": "gaussian",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.14474826565452303
+    },
+    {
+      "condition": "impulse",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.16191707756732987
+    },
+    {
+      "condition": "impulse",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.0812677604488943
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.08064931711843555
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": 0.07606537913405334
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": 0.08489668293908004
+    },
+    {
+      "condition": "impulse",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.1565196636881222
+    },
+    {
+      "condition": "burst",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.2695355249881365
+    },
+    {
+      "condition": "burst",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.2669714281683462
+    },
+    {
+      "condition": "burst",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.002564096819790295
+    },
+    {
+      "condition": "burst",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": 0.000596038548082705
+    },
+    {
+      "condition": "burst",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": 0.004384496086628144
+    },
+    {
+      "condition": "burst",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.3662263999081818
+    },
+    {
+      "condition": "sunspots",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "reference_sd",
+      "value": 0.3426799977480919
+    },
+    {
+      "condition": "sunspots",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "reference_sd",
+      "value": 0.3045735328253415
+    },
+    {
+      "condition": "sunspots",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "reference_sd",
+      "value": 0.038106464922750403
+    },
+    {
+      "condition": "sunspots",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "reference_sd",
+      "value": 0.035375412747907536
+    },
+    {
+      "condition": "sunspots",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "reference_sd",
+      "value": 0.04069983904775106
+    },
+    {
+      "condition": "sunspots",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "reference_sd",
+      "value": 0.192617039753594
+    }
+  ]
+}

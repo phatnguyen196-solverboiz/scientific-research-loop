@@ -1,0 +1,36 @@
+{
+  "run_id": "dev-002",
+  "split": "dev",
+  "reason": "Replace samples far from a local median, then apply the original moving average.",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "protocol_sha256": "15e6b901c5f498401f84acbba39d81f6e2e9b7d391ef52a82c34025eb4f97c04",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "runner": "simulate.py",
+  "status": "ok",
+  "gates": [
+    {
+      "id": "spike_benefit",
+      "value": 0.0770838181630349,
+      "threshold": 0.035,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "id": "clean_guard",
+      "value": 0.0,
+      "threshold": -0.002,
+      "operator": ">=",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.219,
+  "artifacts": {
+    "method.json": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "per_series.csv": "c3e104aeb60c7a6b17030bb561412f5b70dafa5ad6036f639c0117a13ee64f32",
+    "results.json": "e43f8469bc53cc3700e7b43d9f2c7c8f50d6c8f436273a58da08aada973d29d9",
+    "started.json": "e392fe3dda08f1289c20a4ac8507936d7c3e20bb236f75216f407cb443d96184",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

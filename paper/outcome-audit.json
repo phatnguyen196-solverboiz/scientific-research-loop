@@ -1,0 +1,126 @@
+{
+  "schema": 1,
+  "study_id": "paired-denoising-v1",
+  "protocol_sha256": "ad7b828d07ac8fd567469f56aac0c9c38ca8541aa843c66e489b138a4f4b4d14",
+  "confirmation": "completed",
+  "complete": true,
+  "missing": [],
+  "outcomes": [
+    {
+      "id": "spike_benefit",
+      "importance": "primary",
+      "declared_at": "/gates/0",
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": 0.07606537913405334,
+      "claim_locations": {
+        "spike_lo": [
+          "Abstract",
+          "Table 1. Paired error on the confirmation split",
+          "Figure 1"
+        ]
+      },
+      "criterion": {
+        "id": "spike_benefit",
+        "value": 0.07606537913405334,
+        "threshold": 0.035,
+        "operator": ">=",
+        "passed": true
+      },
+      "status": "reported"
+    },
+    {
+      "id": "clean_guard",
+      "importance": "primary",
+      "declared_at": "/gates/1",
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": -0.0001633778217942903,
+      "claim_locations": {
+        "clean_lo": [
+          "Table 1. Paired error on the confirmation split",
+          "Figure 1"
+        ]
+      },
+      "criterion": {
+        "id": "clean_guard",
+        "value": -0.0001633778217942903,
+        "threshold": -0.002,
+        "operator": ">=",
+        "passed": true
+      },
+      "status": "reported"
+    },
+    {
+      "id": "burst_sensitivity",
+      "importance": "secondary_crosswalk",
+      "declared_at": "/sensitivity",
+      "condition": "burst",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.002564096819790295,
+      "claim_locations": {
+        "burst_gain": [
+          "Abstract",
+          "Table 1. Paired error on the confirmation split",
+          "Figure 1"
+        ]
+      },
+      "status": "reported"
+    },
+    {
+      "id": "historical_reference_shape",
+      "importance": "secondary_crosswalk",
+      "declared_at": "/external",
+      "condition": "sunspots",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "reference_sd",
+      "value": 0.038106464922750403,
+      "claim_locations": {
+        "sun_gain": [
+          "Table 1. Paired error on the confirmation split"
+        ]
+      },
+      "status": "reported"
+    },
+    {
+      "id": "impulse_smoothing_ablation",
+      "importance": "secondary_crosswalk",
+      "declared_at": "/sensitivity",
+      "condition": "impulse",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.1565196636881222,
+      "claim_locations": {
+        "spike_abl": [
+          "What the ablation explains"
+        ]
+      },
+      "status": "reported"
+    },
+    {
+      "id": "historical_shape_smoothing_ablation",
+      "importance": "secondary_crosswalk",
+      "declared_at": "/sensitivity",
+      "condition": "sunspots",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "reference_sd",
+      "value": 0.192617039753594,
+      "claim_locations": {
+        "sun_abl": [
+          "What the ablation explains"
+        ]
+      },
+      "status": "reported"
+    }
+  ],
+  "claim_map_sha256": "0beea7476c88fc9fc8f2ab46019302b030a686b82cda31b5fa33cad96dda1f73"
+}

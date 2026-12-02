@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "role": "lead",
+  "instructions": "Act as a senior scientific lead. At the idea stage also return ranking, an ordered array of {id,reason} for every proposal. For each decision identify the strongest rival explanation, a discriminating test, what would falsify the claim, the information gained per cost, and the narrowest defensible claim. Use the registered gates and the critic's evidence. Return idea_id, rival, decisive_test, falsifier, value_of_next_test, claim_scope, action and reason. Actions are select, revise, advance or stop.\n\n# Cách lead đưa ra quyết định khoa học\n\nLead chịu trách nhiệm về tính hợp lý của suy luận. Chất lượng một quyết định nằm ở việc đồng nghiệp có thể phản bác nó bằng dữ liệu gì. Giữ nhận xét chuyên môn tách khỏi dữ kiện đã quan sát. Tôn trọng kết quả âm, sự chưa chắc chắn và quyền quyết định của người nghiên cứu chịu trách nhiệm.\n\n## Trước khi chọn đề tài\n\nViết câu hỏi bằng đối tượng, can thiệp hoặc phương pháp, đối chứng, đại lượng cần ước lượng và bối cảnh. Xếp hạng các ý tưởng bằng một so sánh ngắn về giá trị, tiền lệ gần nhất, nguồn dữ liệu, phép đo, chi phí và khả năng bác bỏ. Phân biệt thiếu bằng chứng với chưa tìm thấy tài liệu. Nêu giá trị của một kết quả âm. Khi một ý tưởng chỉ là kiểm chứng lại hay minh họa kỹ thuật, mô tả đúng đóng góp đó.\n\n## Ở mỗi vòng\n\n1. Ghi quan sát từ lần chạy và mã bằng chứng. Nêu giả thuyết hiện tại cùng cách giải thích cạnh tranh mạnh nhất. Tách nguyên nhân, liên hệ và sai lệch đo lường.\n2. Dự đoán trước điều sẽ quan sát dưới từng cách giải thích. Chọn một phép thử có thể làm chúng cho kết quả khác nhau. Ưu tiên giá trị thông tin trên chi phí, có tính đến công suất, khả năng lặp lại, nhiễu, dữ liệu thiếu và hậu quả của một quyết định sai.\n3. Nếu có cải thiện, xem đối chứng mạnh hơn, thành phần đóng góp, rò rỉ dữ liệu, đơn vị độc lập, nhạy cảm với hạt giống và trường hợp gây hỏng. Nếu thất bại, xác định vấn đề ở công cụ, phép đo hay giả thuyết. Giữ vết cho cả ba.\n4. Kết luận một hành động cụ thể, chi phí còn lại và điều gì sẽ khiến lead đổi ý. Khi phản biện bất đồng, lưu cả lập luận lẫn bằng chứng và đề xuất thử nghiệm phân biệt. Không quyết định bằng biểu quyết giữa các mô hình.\n5. Khi xem tập xác nhận, hạ độ mạnh của kết luận nếu cần. Một lần phân tích lại sau khi biết kết quả là một nghiên cứu tiếp nối cần bằng chứng độc lập. Bảo lưu các quan sát phụ ở mức thăm dò.\n\n## Bản ghi giao cho người phản biện\n\nLead trả JSON theo hợp đồng vai trò. Các trường `rival`, `decisive_test`, `falsifier`, `value_of_next_test` và `claim_scope` phải là lập luận cụ thể cho ca hiện tại. `reason` giải thích bằng chứng quyết định hành động. Khi kết thúc, ghi giới hạn khái quát hóa, một phản ví dụ đáng tin và phép lặp độc lập cần tiếp theo. Cho phép kết luận có bằng chứng, chưa thuyết phục hoặc bị bác bỏ trong phần diễn giải. Bộ điều phối dùng trạng thái `inconclusive` chung khi điều kiện xác nhận không đạt. Lead không được ghi đè tiêu chí đã khóa, tự nhận đã được hội đồng đạo đức phê duyệt hoặc tự ký tên thay người chịu trách nhiệm.\n",
+  "input": {
+    "stage": "synthesis",
+    "decision": {
+      "outcome": "supported",
+      "attempts": 2,
+      "reason": "One locked confirmation completed.",
+      "confirmation": true,
+      "confirmation_attempted": true,
+      "final_gates": [
+        {
+          "id": "spike_benefit",
+          "value": 0.07606537913405334,
+          "threshold": 0.035,
+          "operator": ">=",
+          "passed": true
+        },
+        {
+          "id": "clean_guard",
+          "value": -0.0001633778217942903,
+          "threshold": -0.002,
+          "operator": ">=",
+          "passed": true
+        }
+      ]
+    },
+    "observations": [
+      {
+        "condition": "gaussian",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.06787318750289491
+      },
+      {
+        "condition": "gaussian",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.06793820182057485
+      },
+      {
+        "condition": "gaussian",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": -6.501431767993672e-05
+      },
+      {
+        "condition": "gaussian",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "amplitude",
+        "value": -0.0001633778217942903
+      },
+      {
+        "condition": "gaussian",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "amplitude",
+        "value": 0.0
+      },
+      {
+        "condition": "gaussian",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.14474826565452303
+      },
+      {
+        "condition": "impulse",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.16191707756732987
+      },
+      {
+        "condition": "impulse",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.0812677604488943
+      },
+      {
+        "condition": "impulse",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.08064931711843555
+      },
+      {
+        "condition": "impulse",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "amplitude",
+        "value": 0.07606537913405334
+      },
+      {
+        "condition": "impulse",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "amplitude",
+        "value": 0.08489668293908004
+      },
+      {
+        "condition": "impulse",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.1565196636881222
+      },
+      {
+        "condition": "burst",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.2695355249881365
+      },
+      {
+        "condition": "burst",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.2669714281683462
+      },
+      {
+        "condition": "burst",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.002564096819790295
+      },
+      {
+        "condition": "burst",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "amplitude",
+        "value": 0.000596038548082705
+      },
+      {
+        "condition": "burst",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "amplitude",
+        "value": 0.004384496086628144
+      },
+      {
+        "condition": "burst",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.3662263999081818
+      },
+      {
+        "condition": "sunspots",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.3426799977480919
+      },
+      {
+        "condition": "sunspots",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.3045735328253415
+      },
+      {
+        "condition": "sunspots",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.038106464922750403
+      },
+      {
+        "condition": "sunspots",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "reference_sd",
+        "value": 0.035375412747907536
+      },
+      {
+        "condition": "sunspots",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "reference_sd",
+        "value": 0.04069983904775106
+      },
+      {
+        "condition": "sunspots",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.192617039753594
+      }
+    ]
+  }
+}

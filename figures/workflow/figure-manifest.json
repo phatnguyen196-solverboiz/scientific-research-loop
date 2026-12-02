@@ -1,0 +1,116 @@
+{
+  "schema": 2,
+  "audit_profile": "standard",
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "recipe_sha256": "6001e46d414fa16092aaf5c77db45ba8abe9bfcc010045a751717eee11f47f24",
+  "size_mm": [
+    180,
+    87
+  ],
+  "dpi": 300,
+  "panels": [
+    {
+      "panel": "A",
+      "kind": "diagram",
+      "spec": {
+        "kind": "diagram",
+        "title": "From development to confirmation",
+        "caption": "The development loop tests a revision when information value and the remaining trial budget justify it.",
+        "nodes": [
+          {
+            "id": "plan",
+            "label": "Freeze protocol\nand evaluation",
+            "x": 0.025,
+            "y": 0.62,
+            "w": 0.2,
+            "h": 0.2
+          },
+          {
+            "id": "develop",
+            "label": "Run candidate on\ndevelopment data",
+            "x": 0.28,
+            "y": 0.62,
+            "w": 0.2,
+            "h": 0.2
+          },
+          {
+            "id": "gates",
+            "label": "Check evidence\nand registered gates",
+            "x": 0.535,
+            "y": 0.62,
+            "w": 0.2,
+            "h": 0.2
+          },
+          {
+            "id": "confirm",
+            "label": "Reserve one\nconfirmation run",
+            "x": 0.79,
+            "y": 0.62,
+            "w": 0.18,
+            "h": 0.2
+          },
+          {
+            "id": "stop",
+            "label": "Report inconclusive\nor revise on development",
+            "x": 0.485,
+            "y": 0.13,
+            "w": 0.3,
+            "h": 0.2
+          }
+        ],
+        "edges": [
+          {
+            "from": "plan",
+            "from_side": "right",
+            "to": "develop",
+            "to_side": "left"
+          },
+          {
+            "from": "develop",
+            "from_side": "right",
+            "to": "gates",
+            "to_side": "left"
+          },
+          {
+            "from": "gates",
+            "from_side": "right",
+            "to": "confirm",
+            "to_side": "left"
+          },
+          {
+            "from": "gates",
+            "from_side": "bottom",
+            "to": "stop",
+            "to_side": "top",
+            "label": "Criteria missed",
+            "label_at": [
+              0.635,
+              0.48
+            ]
+          },
+          {
+            "from": "stop",
+            "from_side": "left",
+            "to": "develop",
+            "to_side": "bottom",
+            "arc": -0.28,
+            "label": "Revision",
+            "label_at": [
+              0.34,
+              0.22
+            ]
+          }
+        ]
+      },
+      "evidence": "schematic"
+    }
+  ],
+  "files": {
+    "caption.md": "9b3669e0fa2abe56b23391e0002e85443b937800dd1ca9841a89bded760d8867",
+    "figure.pdf": "0f2540a06b06c63e096619a4bb95a9b2c33495d35bb6f0d477a25112032ff8bb",
+    "figure.png": "ed690f9c4adc53cd5e315e7318565f4378abbb622754dab14011b3973fa6a76c",
+    "figure.svg": "f1e5e4bf46d2a80dc22ec09594b7ed21fa500310e692a72446e14cb8d99b77fc",
+    "recipe.json": "6001e46d414fa16092aaf5c77db45ba8abe9bfcc010045a751717eee11f47f24"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "config_sha256": "53891f9333268706d7c00b5cfc60008df2c14dee82a9d48475ab6b947878baba",
+  "roles": {
+    "ideator": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "lead": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "designer": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "proposer": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "critic": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "writer": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    }
+  }
+}

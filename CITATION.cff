@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Cite this software release for the workflow. Identify the study protocol and evidence receipt separately when citing an experimental result."
+type: software
+title: "Scientific Research Loop"
+version: "0.4.0"
+authors:
+  - name: "Scientific Research Loop contributors"
+license: MIT
+abstract: "A Python research orchestrator that records role decisions, reserves one confirmation run and binds quantitative manuscript claims to versioned experimental evidence."
+keywords:
+  - reproducibility
+  - research workflows
+  - experiment tracking
+  - scientific agents

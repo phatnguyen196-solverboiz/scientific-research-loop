@@ -1,0 +1,57 @@
+{
+  "study_id": "paired-denoising-v1",
+  "idea_id": "denoise",
+  "question": "Does a candidate reduce paired MAE under sparse impulse noise while preserving the baseline performance under Gaussian noise?",
+  "baseline": "Centred five-point moving average with edge replication; common three-point trim at both ends.",
+  "selection_rule": "Freeze the first candidate in the development sequence that passes both gates and receives an advance decision. Stop after three development trials or one confirmation.",
+  "runner": "simulate.py",
+  "frozen_files": [
+    "data/sunspots.csv",
+    "claims.json"
+  ],
+  "max_dev_runs": 3,
+  "trial_timeout_seconds": 120,
+  "split_design": {
+    "dev": {
+      "first_seed": 2000,
+      "count": 32
+    },
+    "confirm": {
+      "first_seed": 8000,
+      "count": 96
+    }
+  },
+  "simulation": {
+    "length": 160,
+    "sigma": 0.18,
+    "impulse_probability": 0.07,
+    "amplitude_range": [
+      1.5,
+      2.5
+    ],
+    "trim": 3,
+    "bootstrap_draws": 2000
+  },
+  "gates": [
+    {
+      "id": "spike_benefit",
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "operator": ">=",
+      "threshold": 0.035
+    },
+    {
+      "id": "clean_guard",
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "operator": ">=",
+      "threshold": -0.002
+    }
+  ],
+  "external": "Secondary only. Historical annual sunspot observations, standardized over the fixed 1700–2008 series; each seed adds independent artificial errors. No tuning or astrophysical inference.",
+  "sensitivity": "A paired two-adjacent-sample burst condition and removal of the smoothing stage are reserved for confirmation. Intervals quantify noise/trace variation, with no simultaneous-coverage claim."
+}

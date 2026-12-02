@@ -1,0 +1,1 @@
+{"verdict": "advance", "reason": "Both prespecified development bounds passed.", "counterexample": "Adjacent spikes can agree with their local median. Examine the registered burst condition."}

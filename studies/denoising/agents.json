@@ -1,0 +1,40 @@
+{
+  "roles": {
+    "ideator": {"argv": ["{python}", "{study}/demo_agent.py"], "timeout": 30},
+    "lead": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "designer": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "proposer": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "critic": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    },
+    "writer": {
+      "argv": [
+        "{python}",
+        "{study}/demo_agent.py"
+      ],
+      "timeout": 30
+    }
+  }
+}

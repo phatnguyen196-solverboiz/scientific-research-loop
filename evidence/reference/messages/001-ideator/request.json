@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "role": "ideator",
+  "instructions": "Propose at least two distinct research questions. Return an ideas array. Give each id, question, contribution, prior_evidence, data, feasibility and falsifier. Mark literature still requiring verification. Retain IDs for existing candidates. Never infer novelty from an incomplete search.",
+  "input": {
+    "brief": {
+      "field": "reproducible signal processing and research automation",
+      "goal": "Evaluate a research loop under an impulse-noise denoising task with a clean-data guardrail.",
+      "ideas": [
+        {
+          "id": "denoise",
+          "question": "Can a selective impulse correction help without losing clean-data accuracy?",
+          "evidence": "Known targets, historical reference shape and paired comparisons are available."
+        },
+        {
+          "id": "field_forecast",
+          "question": "Can the workflow forecast field sensor failures?",
+          "evidence": "No field failure labels or sensor deployment are available."
+        },
+        {
+          "id": "general_agent_rank",
+          "question": "Which research agent writes the best papers across fields?",
+          "evidence": "Would require diverse tasks, budgets and blinded human reviewers."
+        }
+      ],
+      "allowed_methods": [
+        "methods/median5.json",
+        "methods/screen-mean5.json",
+        "methods/mean3.json"
+      ]
+    }
+  }
+}

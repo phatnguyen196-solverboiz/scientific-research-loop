@@ -1,0 +1,225 @@
+{
+  "title": "Tracing numerical claims through iterative research",
+  "byline": "Computational methods study · Denoising and claim verification",
+  "outcome": "supported",
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "Abstract"
+    },
+    {
+      "kind": "result",
+      "text": "A number can appear in an experiment log and still support the wrong claim. We present a research workflow that binds each reported estimate to a specific run, data split, candidate, condition, metric, statistic and unit. A controlled denoising study exercises idea selection, a rejected candidate, a revision and a single held-out evaluation. The selected filter reduced mean absolute error by [[spike_gain]] amplitude units under sparse impulses (percentile interval [[spike_lo]] to [[spike_hi]]). Its advantage shrank to [[burst_gain]] with adjacent bursts. In a deliberately constructed set of attribution errors, contextual verification rejected [[bound_rejected]] of [[invalid_total]] invalid records. A numeric membership check rejected [[lookup_rejected]]. These experiments establish behavior on specified inputs and fault cases. They leave the quality of autonomous scientific judgment open."
+    },
+    {
+      "kind": "heading",
+      "text": "Research question and related work"
+    },
+    {
+      "kind": "p",
+      "text": "Suppose a draft describes a held-out improvement, but its number came from a development trial. The underlying measurement may be genuine. Reproducing the arithmetic can therefore miss the error. Prior work has linked quantitative claims back to analysis code [@ifargan], explored branching experiment search [@yamada] and separated manuscript drafting from experiment execution [@song]. Analyses of agent-written papers have also identified numerical misattribution across artifacts [@alfaqeeh]."
+    },
+    {
+      "kind": "p",
+      "text": "We ask two operational questions. Can an orchestrator retain a failed attempt, revise a method and reserve confirmation for the frozen candidate? Can the manuscript checker distinguish a valid result from the same value attached to another experiment? We evaluate these questions separately. Filter performance supplies a measurable research task. Controlled record substitutions test the reporting mechanism."
+    },
+    {
+      "kind": "heading",
+      "text": "A decision record with an evidence trail"
+    },
+    {
+      "kind": "p",
+      "text": "The ideator distinguishes possible contributions from evidence gaps. The lead ranks these questions and states a rival explanation, a falsifier, a discriminating test and the scope of the claim. A designer reviews the protocol. The proposer and critic exchange a hypothesis and objections. Promotion requires the critic and lead to advance the candidate and the registered numeric gates to pass. The runner archives each trial and grants one confirmation slot per study ledger. A writer resolves result placeholders against that ledger. The demonstration uses deterministic role adapters, which permit an exact replay of these choices."
+    },
+    {
+      "kind": "break"
+    },
+    {
+      "kind": "heading",
+      "text": "Experimental design"
+    },
+    {
+      "kind": "p",
+      "text": "The primary estimand is the mean paired decrease in mean absolute error (MAE): baseline MAE minus candidate MAE on the same noisy trace. A positive value indicates an improvement. We prespecified a meaningful decrease of 0.035 amplitude units under sparse impulses and a tolerated decrease in performance of 0.002 under Gaussian noise alone. A candidate qualified only when the lower endpoint of its 95% interval was at least 0.035 and −0.002 in the respective conditions. These are engineering tolerances for this example. A field deployment would require application-specific tolerances."
+    },
+    {
+      "kind": "p",
+      "text": "Each synthetic trace contains 160 samples from the sum of two sinusoids. Amplitudes are fixed at 0.85 and 0.25. Independent phases and periods vary by seed. Gaussian errors have standard deviation 0.18. Each sample in the impulse condition has probability 0.07 of receiving a random signed displacement with magnitude uniform from 1.5 to 2.5. Matched conditions use the same seed-specific signal and Gaussian perturbations. Seed ranges beginning at 2000 and 8000 supply 32 development traces and 96 confirmation traces, respectively."
+    },
+    {
+      "kind": "p",
+      "text": "The baseline is a centered five-point moving average. The first candidate applies an unconditional five-point median. The revision replaces each sample with its local three-point median only when their absolute difference exceeds 0.8, then applies the baseline average. Both filters replicate endpoints, and scoring excludes three samples at each end. The first candidate to pass both development gates and both role decisions is frozen. The budget permits at most three development trials and one confirmation."
+    },
+    {
+      "kind": "heading",
+      "text": "Variation and secondary analyses"
+    },
+    {
+      "kind": "p",
+      "text": "We estimate uncertainty by resampling independent traces with replacement and taking the 2.5th and 97.5th percentiles of 2,000 paired bootstrap means [@efron]. Pairing preserves the shared input for both filters. Time points within a trace remain together. The intervals quantify variation under this generator. The two primary gates must pass jointly. We report secondary intervals descriptively, without a simultaneous coverage claim. The design follows the simulation reporting distinction between data generation, estimands and performance measures [@morris]."
+    },
+    {
+      "kind": "p",
+      "text": "A stress test extends each generated impulse to the next sample, where a local median can retain the disturbance. An ablation removes the final averaging stage from the selected filter. An external-shape test uses the public annual sunspot series from 1700 through 2008 [@sunspots]. We standardize that single observed series to unit population standard deviation and add independent, artificial perturbations over the confirmation seeds. Here the target is the archived observation itself. These intervals condition on one historical series and measure recovery from injected errors."
+    },
+    {
+      "kind": "break"
+    },
+    {
+      "kind": "heading",
+      "text": "Development and held-out results"
+    },
+    {
+      "kind": "result",
+      "text": "The median candidate passed the impulse-benefit gate with a development lower bound of [[first_spike_lo]], but its Gaussian lower bound was [[first_clean_lo]]. This trace-level loss triggered revision. Selective screening preserved the moving average on typical Gaussian samples. It passed both development gates and advanced to the reserved confirmation split. Both held-out lower bounds cleared their respective thresholds."
+    },
+    {
+      "kind": "table",
+      "caption": "Table 1. Paired error on the confirmation split",
+      "columns": [
+        "Condition",
+        "Baseline MAE",
+        "Selected MAE",
+        "Mean gain",
+        "95% interval"
+      ],
+      "rows": [
+        [
+          "Gaussian only",
+          "[[clean_base]]",
+          "[[clean_method]]",
+          "[[clean_gain]]",
+          "[[clean_lo]] to [[clean_hi]]"
+        ],
+        [
+          "Sparse impulses",
+          "[[spike_base]]",
+          "[[spike_method]]",
+          "[[spike_gain]]",
+          "[[spike_lo]] to [[spike_hi]]"
+        ],
+        [
+          "Adjacent bursts",
+          "[[burst_base]]",
+          "[[burst_method]]",
+          "[[burst_gain]]",
+          "[[burst_lo]] to [[burst_hi]]"
+        ],
+        [
+          "Sunspot reference",
+          "[[sun_base]]",
+          "[[sun_method]]",
+          "[[sun_gain]]",
+          "[[sun_lo]] to [[sun_hi]]"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "The synthetic rows use signal amplitude units. The sunspot row uses standard deviations of its historical reference, so its effect size has a different scale. Each interval refers to the paired gain, rather than to either filter's marginal error."
+    },
+    {
+      "kind": "interval_plot",
+      "rows": [
+        [
+          "Gaussian only",
+          "[[clean_gain]]",
+          "[[clean_lo]]",
+          "[[clean_hi]]"
+        ],
+        [
+          "Sparse impulses",
+          "[[spike_gain]]",
+          "[[spike_lo]]",
+          "[[spike_hi]]"
+        ],
+        [
+          "Adjacent bursts",
+          "[[burst_gain]]",
+          "[[burst_lo]]",
+          "[[burst_hi]]"
+        ]
+      ],
+      "caption": "Paired MAE decrease in synthetic signal amplitude units. Points show mean decreases and horizontal bars show 95% percentile intervals. Intervals close to zero can be smaller than the plotted marker."
+    },
+    {
+      "kind": "heading",
+      "text": "What the ablation explains"
+    },
+    {
+      "kind": "result",
+      "text": "With sparse impulses, screening alone produced MAE [[spike_abl]], compared with [[spike_method]] after smoothing. On the historical reference, screening alone reached [[sun_abl]], compared with [[sun_method]] after smoothing. Thus the same averaging step that helped on the simulated traces increased reconstruction error on the historical shape. Both the burst stress test and this reversal narrow the case for transfer to other signals."
+    },
+    {
+      "kind": "break"
+    },
+    {
+      "kind": "heading",
+      "text": "Claim-attribution experiment"
+    },
+    {
+      "kind": "p",
+      "text": "We supplied correct records and deliberately altered their run, split, condition, statistic, unit, candidate hash or file digest. Additional cases copied a value from the clean condition or introduced a value absent from the outputs. The baseline accepted any number observed in the archived results. The contextual check compared a submitted record with the registered claim and verified its supporting artifact. Each verifier saw the same cases."
+    },
+    {
+      "kind": "heading",
+      "text": "Verification results and interpretation"
+    },
+    {
+      "kind": "table",
+      "caption": "Table 2. Deterministic outcomes on the designed fault set",
+      "columns": [
+        "Verifier",
+        "Valid records accepted",
+        "Invalid records rejected"
+      ],
+      "rows": [
+        [
+          "Numeric membership",
+          "[[lookup_accepted]] / [[valid_total]]",
+          "[[lookup_rejected]] / [[invalid_total]]"
+        ],
+        [
+          "Context-bound verification",
+          "[[bound_accepted]] / [[valid_total]]",
+          "[[bound_rejected]] / [[invalid_total]]"
+        ]
+      ]
+    },
+    {
+      "kind": "p",
+      "text": "Checking whether a number exists catches an invented value. It leaves errors that preserve an observed value. The contextual check rejected each included corruption, which tests the implemented matching rules. The challenge was designed from those rules. Its counts give no estimate of sensitivity to naturally occurring errors, and they do not quantify how often a language model makes such mistakes."
+    },
+    {
+      "kind": "heading",
+      "text": "Scope and limitations"
+    },
+    {
+      "kind": "p",
+      "text": "A fully consistent record can still express the wrong scientific question. An author can register an inappropriate claim, omit a competitor or interpret a source too strongly. Hashes detect changes relative to retained records. A party able to replace both the records and their anchors can defeat this check. Local seed separation also relies on the evaluator respecting the declared split. Trusted timestamping, access-separated evaluation and domain-expert review would strengthen a higher-stakes deployment."
+    },
+    {
+      "kind": "p",
+      "text": "The benchmark uses a single denoising family, a fixed trial budget and scripted adapters. Model choice, human revision time and real-world fault prevalence remain unmeasured. A useful next study would prospectively compare fixed-budget teams on externally held tasks, with blinded reviewers adjudicating claim support and scientific novelty before reading workflow assignments."
+    },
+    {
+      "kind": "break"
+    },
+    {
+      "kind": "heading",
+      "text": "Reproducibility and disclosure"
+    },
+    {
+      "kind": "p",
+      "text": "The release includes the protocol, role messages, rejected and selected trials, per-trace errors, executable fault cases and the manuscript claim map. The reference pipeline uses the Python standard library. Replaying the same seeds checks computation; independent field measurements would test generalization. AI assistance was used to design and implement the artifact and draft this paper. The study uses synthetic signals and a public-domain astronomical series, with no human participant records."
+    },
+    {
+      "kind": "heading",
+      "text": "Conclusion"
+    },
+    {
+      "kind": "p",
+      "text": "In this study, retaining a failed control condition changed the selected method. Binding numbers to their experimental context then made misattribution detectable in the designed challenges. Together these mechanisms give a reviewer concrete decisions and measurements to inspect."
+    }
+  ]
+}

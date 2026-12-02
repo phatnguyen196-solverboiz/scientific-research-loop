@@ -1,0 +1,84 @@
+{
+  "design": "Deliberate deterministic corruption suite; not a population accuracy estimate.",
+  "valid": 2,
+  "invalid": 9,
+  "counts": {
+    "numeric_only": {
+      "valid_accepted": 2,
+      "invalid_rejected": 1
+    },
+    "context_bound": {
+      "valid_accepted": 2,
+      "invalid_rejected": 9
+    }
+  },
+  "cases": [
+    {
+      "case": "correct spike estimate",
+      "valid": true,
+      "numeric_only": true,
+      "context_bound": true
+    },
+    {
+      "case": "correct clean estimate",
+      "valid": true,
+      "numeric_only": true,
+      "context_bound": true
+    },
+    {
+      "case": "right number, wrong run",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "right number, wrong split",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "right number, wrong condition",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "right number, wrong statistic",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "right number, wrong unit",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "right number, wrong candidate",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "right number, stale artifact hash",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "number copied from the clean condition",
+      "valid": false,
+      "numeric_only": true,
+      "context_bound": false
+    },
+    {
+      "case": "number absent from the results",
+      "valid": false,
+      "numeric_only": false,
+      "context_bound": false
+    }
+  ],
+  "reference_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a"
+}

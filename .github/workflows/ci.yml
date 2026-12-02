@@ -1,0 +1,55 @@
+name: Study replay and evidence checks
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 15
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Verify the bundled evidence
+        run: python run.py verify --study studies/denoising --out evidence/reference
+      - name: Test decision and integrity controls
+        run: python -m unittest discover -s tests -v
+      - name: Replay the study
+        run: python run.py cycle --study studies/denoising --out runs/ci
+      - name: Verify the replay
+        run: python run.py verify --study studies/denoising --out runs/ci
+      - name: Compare held-out estimates with the reference
+        run: python -c "import json,math,pathlib; load=lambda root: json.loads((pathlib.Path(root)/'runs/confirm-001/results.json').read_bytes())['observations']; key=lambda row: tuple(row[k] for k in ('condition','metric','stat','unit')); left={key(r):r['value'] for r in load('evidence/reference')}; right={key(r):r['value'] for r in load('runs/ci')}; assert left.keys()==right.keys(); assert all(math.isclose(left[k],right[k],rel_tol=1e-10,abs_tol=1e-12) for k in left)"
+      - name: Recompute the fault challenge
+        run: python evaluation/challenge.py --run runs/ci --output runs/ci-faults.json
+      - name: Compare challenge counts with the reference
+        run: python -c "import json,pathlib; load=lambda p: json.loads(pathlib.Path(p).read_bytes()); assert load('runs/ci-faults.json')['counts'] == load('evaluation/faults.json')['counts']"
+      - name: Build editable manuscript artifacts
+        run: python paper/build.py --run runs/ci --destination runs/paper
+      - name: Install the PDF toolchain
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-xetex texlive-latex-recommended texlive-fonts-recommended poppler-utils
+      - name: Compile and inspect the replay PDF
+        if: runner.os == 'Linux'
+        run: |
+          python paper/build.py --run runs/ci --destination runs/paper --pdf
+          pdfinfo runs/paper/manuscript.pdf
+          pdftotext runs/paper/manuscript.pdf runs/paper/extracted.txt
+          test -s runs/paper/extracted.txt

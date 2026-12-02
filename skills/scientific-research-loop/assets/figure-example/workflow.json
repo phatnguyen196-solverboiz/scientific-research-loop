@@ -1,0 +1,106 @@
+{
+  "size_mm": [
+    180,
+    87
+  ],
+  "ncols": 1,
+  "dpi": 300,
+  "formats": [
+    "pdf",
+    "svg",
+    "png"
+  ],
+  "caption": "Decision flow for the denoising study. This is a schematic of the registered analysis, with no measured outcomes encoded in the arrows.",
+  "panels": [
+    {
+      "kind": "diagram",
+      "title": "From development to confirmation",
+      "caption": "The development loop tests a revision when information value and the remaining trial budget justify it.",
+      "nodes": [
+        {
+          "id": "plan",
+          "label": "Freeze protocol\nand evaluation",
+          "x": 0.025,
+          "y": 0.62,
+          "w": 0.2,
+          "h": 0.2
+        },
+        {
+          "id": "develop",
+          "label": "Run candidate on\ndevelopment data",
+          "x": 0.28,
+          "y": 0.62,
+          "w": 0.2,
+          "h": 0.2
+        },
+        {
+          "id": "gates",
+          "label": "Check evidence\nand registered gates",
+          "x": 0.535,
+          "y": 0.62,
+          "w": 0.2,
+          "h": 0.2
+        },
+        {
+          "id": "confirm",
+          "label": "Reserve one\nconfirmation run",
+          "x": 0.79,
+          "y": 0.62,
+          "w": 0.18,
+          "h": 0.2
+        },
+        {
+          "id": "stop",
+          "label": "Report inconclusive\nor revise on development",
+          "x": 0.485,
+          "y": 0.13,
+          "w": 0.3,
+          "h": 0.2
+        }
+      ],
+      "edges": [
+        {
+          "from": "plan",
+          "from_side": "right",
+          "to": "develop",
+          "to_side": "left"
+        },
+        {
+          "from": "develop",
+          "from_side": "right",
+          "to": "gates",
+          "to_side": "left"
+        },
+        {
+          "from": "gates",
+          "from_side": "right",
+          "to": "confirm",
+          "to_side": "left"
+        },
+        {
+          "from": "gates",
+          "from_side": "bottom",
+          "to": "stop",
+          "to_side": "top",
+          "label": "Criteria missed",
+          "label_at": [
+            0.635,
+            0.48
+          ]
+        },
+        {
+          "from": "stop",
+          "from_side": "left",
+          "to": "develop",
+          "to_side": "bottom",
+          "arc": -0.28,
+          "label": "Revision",
+          "label_at": [
+            0.34,
+            0.22
+          ]
+        }
+      ]
+    }
+  ]
+}

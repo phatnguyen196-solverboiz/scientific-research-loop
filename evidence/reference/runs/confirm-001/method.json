@@ -1,0 +1,6 @@
+{
+  "id": "screen-mean5",
+  "kind": "screen_then_mean",
+  "cutoff": 0.8,
+  "window": 5
+}

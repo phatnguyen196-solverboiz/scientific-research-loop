@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "role": "critic",
+  "instructions": "Review the development observations and the rival explanation independently from the proposer. Cite the run and relevant comparison in reason. Consider confounds, sensitivity and the plausibility of the proposed mechanism. Return verdict (advance, revise or stop), reason and counterexample.",
+  "input": {
+    "idea": {
+      "idea_id": "denoise",
+      "ranking": [
+        {
+          "id": "denoise",
+          "reason": "Known targets, historical reference shape and paired comparisons are available."
+        },
+        {
+          "id": "field_forecast",
+          "reason": "No field failure labels or sensor deployment are available."
+        },
+        {
+          "id": "general_agent_rank",
+          "reason": "Would require diverse tasks, budgets and blinded human reviewers."
+        }
+      ],
+      "rival": "Extra smoothing alone may explain apparent improvement.",
+      "decisive_test": "Compare with a moving average on identical inputs and remove final smoothing.",
+      "falsifier": "A clean-noise loss above the registered tolerance or weak held-out gain defeats the joint claim.",
+      "value_of_next_test": "A cheap paired development test isolates clean-data degradation before one confirmation.",
+      "claim_scope": "Known reference curves under the registered perturbations; field sensor accuracy remains open.",
+      "action": "select",
+      "reason": "This proposal has a known reference, a matched control and independent repetitions."
+    },
+    "proposal": {
+      "method_file": "methods/median5.json",
+      "change": "Replace the moving average by a median.",
+      "expected_observation": "Resistance to isolated impulses.",
+      "failure_interpretation": "An unconditional median may degrade Gaussian-only precision."
+    },
+    "gates": [
+      {
+        "id": "spike_benefit",
+        "value": 0.05939639514690575,
+        "threshold": 0.035,
+        "operator": ">=",
+        "passed": true
+      },
+      {
+        "id": "clean_guard",
+        "value": -0.01979691824033854,
+        "threshold": -0.002,
+        "operator": ">=",
+        "passed": false
+      }
+    ],
+    "evidence": {
+      "run_id": "dev-001",
+      "receipt_sha256": "8eb9ab4cfe6109025fc431e41dcdd6014918a646f2c9fb2cf0db76700854df88",
+      "observations": [
+        {
+          "condition": "gaussian",
+          "metric": "baseline_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.06671772178249871
+        },
+        {
+          "condition": "gaussian",
+          "metric": "candidate_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.08494876459334513
+        },
+        {
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": -0.018231042810846424
+        },
+        {
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "lo95",
+          "unit": "amplitude",
+          "value": -0.01979691824033854
+        },
+        {
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "hi95",
+          "unit": "amplitude",
+          "value": -0.016446435185357693
+        },
+        {
+          "condition": "gaussian",
+          "metric": "without_final_mean_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.08494876459334513
+        },
+        {
+          "condition": "impulse",
+          "metric": "baseline_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.16736842893387094
+        },
+        {
+          "condition": "impulse",
+          "metric": "candidate_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.097420941137605
+        },
+        {
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.06994748779626596
+        },
+        {
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "lo95",
+          "unit": "amplitude",
+          "value": 0.05939639514690575
+        },
+        {
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "hi95",
+          "unit": "amplitude",
+          "value": 0.07986231244282999
+        },
+        {
+          "condition": "impulse",
+          "metric": "without_final_mean_mae",
+          "stat": "mean",
+          "unit": "amplitude",
+          "value": 0.097420941137605
+        }
+      ],
+      "artifacts": {
+        "method.json": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+        "per_series.csv": "706a1fc277864536f07989624894a47990be78130e233b7f1a82def7fdf4425c",
+        "results.json": "729d92fda64b6b32968366b02bf34f394a89ef7620f4a45e17cd0564142c0f94",
+        "started.json": "13e1cdaaae09426f646cd35fbf8d45db83366bb7573505b4d0561d9fad91b20b",
+        "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}

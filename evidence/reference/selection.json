@@ -1,0 +1,7 @@
+{
+  "run_id": "dev-002",
+  "reason": "Both development gates passed; freeze this version.",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "protocol_sha256": "15e6b901c5f498401f84acbba39d81f6e2e9b7d391ef52a82c34025eb4f97c04",
+  "receipt_sha256": "6699b4865b3012e4de9b67fea7f95475f7b3f442a06c71989d27143de6bde637"
+}

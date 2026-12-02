@@ -1,0 +1,11 @@
+{
+  "title": "An evidence-bound workflow for paired denoising experiments",
+  "abstract": "We evaluated a bounded research workflow with a paired denoising task. The registered joint verdict was supported.",
+  "introduction": "Autonomous experiments require traceable data and a way to separate development from confirmation [@ifargan]. We examined that separation in a signal denoising case.",
+  "methods": "We paired each candidate and the moving-average baseline on the same input trace. Separate seed ranges were reserved for development and confirmation. The independent resampling unit was an entire trace [@morris].",
+  "results": "On the untouched split the mean paired MAE gain was [[spike_gain]] under impulses and [[clean_gain]] under Gaussian noise.",
+  "limitations": "The demonstration uses deterministic role adapters and controlled perturbations of reference curves.",
+  "discussion": "The clean-noise guard addresses damage caused by a filter that improves an impulsive condition. The registered burst stress test probes an adjacent-outlier failure mechanism.",
+  "conclusion": "The experiment demonstrates an auditable decision path within the declared simulation. Transfer to field recordings requires new observations.",
+  "disclosure": "The reference adapters are scripted. A human must review authorship, claims, venue policy and release decisions."
+}

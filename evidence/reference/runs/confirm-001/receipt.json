@@ -1,0 +1,36 @@
+{
+  "run_id": "confirm-001",
+  "split": "confirm",
+  "reason": "One registered test of the frozen candidate.",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "protocol_sha256": "15e6b901c5f498401f84acbba39d81f6e2e9b7d391ef52a82c34025eb4f97c04",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "runner": "simulate.py",
+  "status": "ok",
+  "gates": [
+    {
+      "id": "spike_benefit",
+      "value": 0.07606537913405334,
+      "threshold": 0.035,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "id": "clean_guard",
+      "value": -0.0001633778217942903,
+      "threshold": -0.002,
+      "operator": ">=",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 0.515,
+  "artifacts": {
+    "method.json": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "per_series.csv": "3be51c2f0f981bee4eb26d7f4bc43de39488bbea91a2dd389cb39205d880b260",
+    "results.json": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "started.json": "28a1e801a66f9db7abf07f624eba35db9a2caab97c9e1f31ff0f71a7522a1d14",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

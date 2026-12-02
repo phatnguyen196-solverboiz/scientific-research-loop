@@ -1,0 +1,10 @@
+{
+  "run_id": "dev-001",
+  "split": "dev",
+  "reason": "Replace the moving average by a median.",
+  "candidate_sha256": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+  "protocol_sha256": "15e6b901c5f498401f84acbba39d81f6e2e9b7d391ef52a82c34025eb4f97c04",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "runner": "simulate.py"
+}

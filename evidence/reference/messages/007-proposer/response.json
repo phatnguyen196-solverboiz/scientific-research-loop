@@ -1,0 +1,6 @@
+{
+  "method_file": "methods/screen-mean5.json",
+  "change": "Replace samples far from a local median, then apply the original moving average.",
+  "expected_observation": "Preserve clean smoothing while reducing isolated spikes.",
+  "failure_interpretation": "Adjacent outliers can evade the local detector."
+}

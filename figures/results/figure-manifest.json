@@ -1,0 +1,222 @@
+{
+  "schema": 2,
+  "audit_profile": "publication",
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "recipe_sha256": "fa8be6eeb0ed1c6761f91a33b2c7e156314f4d194ad494a9a389df15757076ce",
+  "size_mm": [
+    180,
+    102
+  ],
+  "dpi": 350,
+  "panels": [
+    {
+      "panel": "A",
+      "kind": "interval",
+      "spec": {
+        "kind": "interval",
+        "source": "estimates.csv",
+        "provenance": "confirm-001/results.json with full precision; see data-provenance.json.",
+        "unit_of_analysis": "One reported summary per condition, estimated from 96 independently seeded synthetic traces.",
+        "title": "Paired MAE gain",
+        "label": "condition",
+        "y": "gain",
+        "low": "lo95",
+        "high": "hi95",
+        "xlabel": "Baseline MAE minus selected MAE",
+        "reference_x": 0,
+        "expected_n": 3,
+        "uncertainty": {
+          "kind": "confidence",
+          "level": 0.95,
+          "method": "Paired percentile bootstrap resampling whole traces."
+        },
+        "caption": "Point estimates and paired 95% percentile bootstrap intervals. Bootstrap resampling uses whole traces."
+      },
+      "source": "estimates.csv",
+      "sha256": "2085efe53ca12e1b7228f63fe7b24169caaab84c3f81b32f220e9482cf9734de",
+      "evidence": "data",
+      "data_rows": 3,
+      "source_rows": 3,
+      "row_numbers": [
+        1,
+        2,
+        3
+      ],
+      "input_ranges": {
+        "x": [
+          -0.0001633778217942903,
+          0.08489668293908004
+        ]
+      },
+      "outside_display": {},
+      "axis_limits": {
+        "x": [
+          -0.004416380859838007,
+          0.08914968597712375
+        ],
+        "y": [
+          2.1,
+          -0.1
+        ]
+      },
+      "data_file": "panel-A-data.csv"
+    },
+    {
+      "panel": "B",
+      "kind": "paired",
+      "spec": {
+        "kind": "paired",
+        "source": "paired-data.csv",
+        "provenance": "confirm-001/per_series.csv, filtered to the three synthetic conditions; see data-provenance.json.",
+        "unit_of_analysis": "An independently seeded synthetic trace within each condition.",
+        "title": "Sparse-impulse MAE by trace",
+        "where": {
+          "condition": "Sparse impulses"
+        },
+        "id": "seed",
+        "left": "baseline_mae",
+        "right": "candidate_mae",
+        "labels": [
+          "Baseline",
+          "Selected"
+        ],
+        "ylabel": "MAE (amplitude)",
+        "expected_n": 96,
+        "caption": "Each segment joins measurements on the same trace. Opacity helps show overlapping observations."
+      },
+      "source": "paired-data.csv",
+      "sha256": "c02905a4769daf22e3cbd5777ed6e1bd9bfb960e977bcf1f7d85aded99555f53",
+      "evidence": "data",
+      "data_rows": 96,
+      "source_rows": 288,
+      "row_numbers": [
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153,
+        154,
+        155,
+        156,
+        157,
+        158,
+        159,
+        160,
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167,
+        168,
+        169,
+        170,
+        171,
+        172,
+        173,
+        174,
+        175,
+        176,
+        177,
+        178,
+        179,
+        180,
+        181,
+        182,
+        183,
+        184,
+        185,
+        186,
+        187,
+        188,
+        189,
+        190,
+        191,
+        192
+      ],
+      "input_ranges": {
+        "y": [
+          0.05766205083024123,
+          0.22182552161893923
+        ]
+      },
+      "outside_display": {},
+      "axis_limits": {
+        "x": [
+          -0.05,
+          1.05
+        ],
+        "y": [
+          0.04945387729080633,
+          0.23003369515837413
+        ]
+      },
+      "data_file": "panel-B-data.csv"
+    }
+  ],
+  "files": {
+    "alt-text.txt": "3139a16c29ced3f9b85ee7a0c54a34f304131d85613f19b7f80fbdc259ce1a56",
+    "caption.md": "b715df5f27af008df1ff5baf6685863e877a584bee69b9a4a6d8e71ad7e62a0c",
+    "figure.pdf": "7d82e0740f20bbcb0bedb6542446394cb8a4f566fafec202aa836d7be011848d",
+    "figure.png": "09e2759234e07ae9f1bc13dc4ae4b13f92adaca69795af7c3f9150c600676266",
+    "figure.svg": "5f16dedb14e09567639e6c8810699010b770895260cdfbd81fb3d071fe7604f6",
+    "figure.tiff": "1be39189728e90a284258d71965cc83a9de087712779e3da8682c6ee7bb91fa8",
+    "panel-A-data.csv": "e6e7daca47df2a617c9cb87827dcaf9ad6581269257fa8b70e3aa5255fab8671",
+    "panel-B-data.csv": "11f3fa7c319cd57f8fccff5eb3b73d01ab1952e55b8b1c0a1d1b5d09ffdfc907",
+    "recipe.json": "fa8be6eeb0ed1c6761f91a33b2c7e156314f4d194ad494a9a389df15757076ce"
+  }
+}

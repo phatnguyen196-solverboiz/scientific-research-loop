@@ -1,0 +1,20 @@
+* text=auto eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.csv text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cff text eol=lf
+*.pdf binary
+# The receipt hashes the original byte stream, including any historical CRLFs.
+studies/denoising/data/sunspots.csv -text !eol
+evidence/reference/** -text !eol
+evaluation/*.json -text !eol
+paper/claim-map.json -text !eol
+paper/manuscript.tex -text !eol
+paper/manuscript.md -text !eol
+paper/effect-intervals.svg -text !eol
+skills/scientific-research-loop/assets/figure-example/** -text !eol
+figures/** -text !eol

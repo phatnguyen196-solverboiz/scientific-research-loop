@@ -1,0 +1,6 @@
+{
+  "method_file": "methods/median5.json",
+  "change": "Replace the moving average by a median.",
+  "expected_observation": "Resistance to isolated impulses.",
+  "failure_interpretation": "An unconditional median may degrade Gaussian-only precision."
+}

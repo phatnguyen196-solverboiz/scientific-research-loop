@@ -1,0 +1,1 @@
+{"verdict": "revise", "reason": "Failed gates: clean_guard", "counterexample": "Adjacent spikes can agree with their local median. Examine the registered burst condition."}

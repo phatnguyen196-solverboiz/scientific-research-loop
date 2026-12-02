@@ -1,0 +1,36 @@
+{
+  "run_id": "dev-001",
+  "split": "dev",
+  "reason": "Replace the moving average by a median.",
+  "candidate_sha256": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+  "protocol_sha256": "15e6b901c5f498401f84acbba39d81f6e2e9b7d391ef52a82c34025eb4f97c04",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "runner": "simulate.py",
+  "status": "ok",
+  "gates": [
+    {
+      "id": "spike_benefit",
+      "value": 0.05939639514690575,
+      "threshold": 0.035,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "id": "clean_guard",
+      "value": -0.01979691824033854,
+      "threshold": -0.002,
+      "operator": ">=",
+      "passed": false
+    }
+  ],
+  "elapsed_seconds": 0.235,
+  "artifacts": {
+    "method.json": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+    "per_series.csv": "706a1fc277864536f07989624894a47990be78130e233b7f1a82def7fdf4425c",
+    "results.json": "729d92fda64b6b32968366b02bf34f394a89ef7620f4a45e17cd0564142c0f94",
+    "started.json": "13e1cdaaae09426f646cd35fbf8d45db83366bb7573505b4d0561d9fad91b20b",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

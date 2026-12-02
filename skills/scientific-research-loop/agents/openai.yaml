@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Research Loop"
+  short_description: "Điều phối thí nghiệm và viết bài có thể kiểm chứng"
+  default_prompt: "Dùng $scientific-research-loop để chọn giả thuyết khả thi, kiểm chứng với đối chứng phù hợp và viết bản thảo có bằng chứng."

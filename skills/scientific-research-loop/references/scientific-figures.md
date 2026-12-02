@@ -1,0 +1,71 @@
+# Hình và biểu đồ cho bài nghiên cứu
+
+Dùng hướng dẫn này khi lập kế hoạch hình, kiểm tra hình từ dữ liệu, lắp nhiều panel hoặc chuẩn bị tệp nộp. Chọn loại hình từ câu hỏi mà người đọc cần trả lời. Đặt bằng chứng chính cạnh đối chứng thích hợp và giữ dấu vết từ mỗi panel về nguồn đã dùng.
+
+## Lập danh mục hình
+
+1. Liệt kê từng mệnh đề cần hình. Ghi thiết kế nghiên cứu, đơn vị phân tích, phép so sánh, đối chứng, phép đo, tập phát triển hoặc tập xác nhận và nguồn dữ liệu. Chốt cách hiển thị kết quả chính trước khi nhìn tập xác nhận. Ghi rõ các hình thêm sau khi quan sát kết quả.
+2. Quyết định vai trò của từng hình. Hình chính trình bày kết quả cần để kiểm tra kết luận. Hình phương pháp giải thích thiết kế hoặc dòng dữ liệu. Phụ lục có thể chứa kiểm tra độ nhạy, dữ liệu thô, phân tầng, trường hợp lỗi hoặc các phép chẩn đoán bổ sung. Giữ kết quả bất lợi trong bài chính khi nó giới hạn kết luận chính.
+3. Gắn loại xuất xứ cho từng panel. Ghi **quan sát gốc** cho ảnh thu từ mẫu hoặc thiết bị, **kết quả phân tích** cho đồ thị và ảnh suy ra từ nguồn, **mô phỏng** cho dữ liệu sinh theo mô hình, và **minh họa** cho sơ đồ hay ảnh khái niệm. Nếu ghép nhiều loại, ghi chỉ định ở từng panel hoặc trong chú thích.
+
+## Chọn dạng biểu đồ theo câu hỏi
+
+| Câu hỏi cần trả lời | Dạng hình thường phù hợp | Điều cần giữ đúng |
+|---|---|---|
+| Dữ liệu phân bố và có ngoại lệ thế nào? | Dot/strip, histogram, ECDF, mật độ, box, violin, ridgeline | Công bố số đơn vị. Khi so sánh histogram, dùng chung biên bin và ghi trục là số đếm, tỉ lệ hay mật độ. Với box plot, nêu ý nghĩa hộp, râu và điểm. Mật độ làm trơn phụ thuộc băng thông. Khi n nhỏ, ưu tiên cho thấy từng điểm. |
+| Hai nhóm chênh bao nhiêu? | Điểm ước lượng có khoảng, slopegraph ghép cặp, dot plot theo nhóm, biểu đồ phân bố chênh lệch | Giữ đúng cặp và hướng của hiệu ứng. Với dữ liệu lặp trong cá thể, giữ cấp suy luận ở cá thể và trình bày biến thiên trong cá thể khi cần. Dùng đường tham chiếu 0 cho chênh lệch, 1 cho tỉ số. |
+| Một thành phần chiếm bao nhiêu trong tổng thể? | Bar ngang, bar xếp chồng, bar tỉ lệ 100%, dot plot | Ghi mẫu số, số đếm và định nghĩa nhóm. Hình cột dùng gốc 0 để độ dài có ý nghĩa. Tách nhóm thiếu dữ liệu ra khỏi nhóm thật nếu có. Khi so nhiều nhóm, bar ngang thường giúp so khác biệt nhỏ. |
+| Đại lượng thay đổi thế nào theo thời gian, liều hoặc không gian một chiều? | Đường và điểm, step, small multiples, dải bất định | Hiển thị mốc quan sát, khoảng cách thật giữa mốc, khoảng trống và thời điểm can thiệp. Nêu cách làm trơn hoặc nội suy. Hiển thị đường cá thể hoặc đường đối chứng khi phù hợp. Với thí nghiệm theo liều, phân biệt nồng độ đo thực tế và liều đặt trước. |
+| Hai biến liên hệ thế nào hoặc hai phép đo có đồng thuận? | Scatter, hexbin, đường hồi quy có dải, Bland–Altman | Ghi biến đổi, đại lượng làm trơn, phân tầng và đơn vị. Khi thảo luận đồng thuận, vẽ chênh lệch theo trung bình với bias và giới hạn đồng thuận, kiểm tra sự phụ thuộc giữa lần đo. Hệ số tương quan riêng lẻ chỉ mô tả mức liên hệ. |
+| Có mẫu hình trên ma trận, lưới hay trường không? | Heatmap, ma trận nhầm lẫn, contour, ảnh giả màu | Ghi đơn vị hoặc tỉ lệ trong ô, mẫu số, thứ tự hàng/cột, cách gom cụm hoặc nội suy, thang màu và quy tắc xử lý ô thiếu. Giữ cùng thang giữa những panel cần so trực tiếp. |
+| Kết quả có đứng vững qua đặc tả, lần lặp hoặc nhóm con? | Forest plot, specification curve, sensitivity plot, đường hiệu ứng theo điều kiện, small multiples | Cho thấy các cấu hình đã xét, tiêu chí đưa vào và mối phụ thuộc giữa các phân tích. Ghi loại khoảng và đơn vị. Phân tích nhóm phát sinh sau khi nhìn dữ liệu mang nhãn thăm dò. |
+| Kết quả gộp từ các nghiên cứu là gì? | Forest plot, bubble plot của meta-regression, funnel plot khi thiết kế phù hợp | Ghi hiệu ứng từng nghiên cứu, trọng số, mô hình gộp và độ dị biệt. Funnel plot phản ánh bất đối xứng hoặc hiệu ứng nghiên cứu nhỏ. Khi diễn giải, xem xét tính dị biệt, số nghiên cứu và các nguyên nhân thay thế. |
+| Một bộ phân loại phân biệt và dự báo tốt đến đâu? | ROC, precision–recall, reliability diagram, confusion matrix | Ghi nhóm dương, tập đánh giá, tần suất lớp, mức trung bình theo lớp, cỡ mẫu và cách tạo khoảng. PR thay đổi theo tần suất lớp. Với calibration, ghi biên bin và số mẫu theo bin, kèm đường dự báo hoàn hảo. Mốc quyết định, nếu hiển thị, cần đi cùng quy tắc chọn. |
+| Thời gian tới biến cố khác nhau ra sao? | Kaplan–Meier với dải và bảng người còn nguy cơ, cumulative incidence khi có biến cố cạnh tranh | Ghi biến cố, mốc bắt đầu, kiểm duyệt, thời gian theo dõi và cỡ mẫu còn nguy cơ. Với biến cố cạnh tranh, chọn đại lượng tích lũy thích hợp cho câu hỏi. Khi phần đuôi còn ít đơn vị, giải thích độ bất định. |
+| Tín hiệu đo có đỉnh phổ, tần số hoặc cấu trúc gì? | Phổ, spectrogram, đường phổ xếp tầng, heatmap theo thời gian–tần số | Nêu thiết bị hoặc cách tái dựng, cửa sổ, tốc độ lấy mẫu, độ phân giải, nền, chuẩn hóa và đơn vị. Nếu trục dùng dB, ghi đại lượng và mức tham chiếu. Chỉ gắn nhãn đỉnh đã nhận diện theo tiêu chí được mô tả. |
+| Hàng nghìn đặc trưng khác nhau thế nào giữa nhóm? | Volcano, MA plot, PCA, heatmap, UMAP/t-SNE cho thăm dò | Với volcano/MA, ghi contrast, hướng hiệu ứng, đơn vị log, p hoặc p đã hiệu chỉnh, ngưỡng và cách xử lý giá trị ở biên. Với PCA, ghi % phương sai khi phù hợp. Với phương pháp nhúng, ghi tiền xử lý, tham số, seed và giới hạn của khoảng cách biểu diễn. |
+| Cấu trúc liên kết, phân nhánh hoặc luồng có gì đáng chú ý? | Network, DAG, cây phát sinh, dendrogram, Sankey | Định nghĩa nút, cạnh, hướng, trọng số, ngưỡng, bố cục và quy mô. Với cây, ghi tỷ lệ nhánh, gốc, hỗ trợ nhánh và cách dựng phù hợp. DAG biểu diễn giả định cần nêu rõ. Sankey dùng cỡ luồng có cùng đơn vị và số liệu kiểm tra được. |
+| Dữ liệu phân bố theo địa lý ở đâu? | Bản đồ điểm, choropleth, lưới mật độ, raster hoặc bản đồ sai số | Ghi mốc thời gian, nguồn ranh giới, phép chiếu, độ phân giải và mẫu số. Khi vài vùng lớn chi phối cảm nhận, ghép thêm biểu đồ số liệu. Phân biệt khu vực chưa đo, khu vực bị ẩn và số 0. Bảo vệ tọa độ nhạy cảm và quyền sử dụng bản đồ nền. |
+| Mô hình có vi phạm giả định hoặc lỗi hệ thống không? | Residual plot, Q–Q, observed-vs-predicted, learning curve, ablation, stress test | Ghi tập dữ liệu của từng đường, đường tham chiếu, dải chẩn đoán, cỡ mẫu và tiêu chí xử lý điểm ảnh hưởng. Khi hình cho thấy lỗi khác nhau theo nhóm hay điều kiện, công bố nhóm đó và độ bất định. |
+
+## Đơn vị, lặp lại và bất định
+
+- Ghi n theo đúng cấp độc lập dùng cho suy luận. Số pixel, ảnh cắt, tế bào, lần quét, lần lấy mẫu Monte Carlo hoặc số xung cùng mẫu có thể khác số mẫu độc lập. Với đo lặp, giữ cấu trúc cặp, theo cụm hoặc chuỗi khi tính khoảng.
+- Ghi đầy đủ ý nghĩa điểm và thanh. Trung bình, trung vị, độ lệch chuẩn, sai số chuẩn, khoảng tin cậy, khoảng xác suất hậu nghiệm và khoảng dự báo phục vụ mục đích khác nhau. Ghi mức, phương pháp tính và đối tượng mà khoảng áp dụng. Khi nhiều phép so sánh cùng tham gia kết luận, nêu cách xử lý bội kiểm định hoặc tính đồng thời.
+- Định nghĩa đơn vị ngay trên trục hoặc thanh màu. Nêu thang log, cơ số, công thức chuẩn hóa, ngưỡng và cực tính. Khi cắt trục hoặc giới hạn miền, cho thấy quy mô thật ở nơi người đọc có thể đối chiếu và ghi lý do. Giữ cùng miền và thang màu cho các panel so trực tiếp hoặc ghi rõ khác biệt để tránh suy diễn từ tỷ lệ.
+- Ghi số điểm bị loại, quy tắc làm sạch và cách xử lý dữ liệu thiếu khi ảnh hưởng đến cách đọc. Dùng dấu hình, độ trong suốt, vị trí rải hoặc các panel nhỏ để gỡ chồng điểm. Nếu lọc hoặc rải điểm, giữ thứ tự hoặc seed và ghi rõ thao tác.
+
+## Ảnh quan sát, vi ảnh và bản ghép
+
+| Loại ảnh | Những gì cần giữ lại và ghi rõ |
+|---|---|
+| Hiển vi quang học, huỳnh quang, điện tử và ảnh cấu trúc | Lưu ảnh thô, thông số thiết bị, kênh, vật kính, thời gian phơi, bit depth, kích cỡ thực của pixel hoặc voxel, trường quan sát và mã mẫu. Tạo scale bar từ hiệu chuẩn. Khi dùng zoom, đánh dấu ROI trên ảnh tổng thể và nêu độ phóng. Ghi cách chọn trường đại diện cùng số mẫu, số trường hoặc cách định lượng độc lập. |
+| Blot, gel và ảnh điện di | Giữ bản gốc đầy đủ, thứ tự lane, phơi sáng, marker và đối chứng. Ảnh cắt phải giữ bối cảnh có liên quan. Khi bố cục thay đổi và nơi nộp cho phép, dùng đường phân cách nhìn thấy rõ và ghi cụ thể các lane hoặc nguồn ảnh. Dùng panel riêng cho các lần chụp hoặc gel khác để người đọc nhận biết phạm vi so sánh. |
+| Ảnh y khoa, nội soi và ảnh quan sát người | Giữ metadata chụp, hướng, mặt cắt, thang đo hoặc thông số window/level, nguồn ảnh, ROI và lớp đánh dấu. Khi dùng cho minh họa, kiểm tra quyền xuất bản, đồng thuận áp dụng và khử nhận dạng. Cất bản gốc và liên kết định danh trên hạ tầng phù hợp. |
+| Ảnh hiện trường, vật mẫu và ảnh bố trí thiết bị | Giữ ngày, vị trí ở mức công bố được, định hướng, vật chuẩn kích thước, chế độ chụp và nhãn mẫu. Xác minh quyền dùng ảnh, bản đồ và biểu tượng. Ghi điều kiện quan sát ảnh hưởng đến màu, ánh sáng hoặc khả năng so sánh. |
+| Ảnh xử lý, mô phỏng, bản đồ xác suất và lớp phân đoạn | Giữ bản nguồn để đối chiếu. Ghi thuật toán, tham số, độ phân giải gốc, nội suy, mask, phiên bản và thang giá trị. Hiện overlay hoặc contour có chú giải, giữ đường biên để thấy nguồn đối chiếu. Nếu dùng AI khử nhiễu, phân đoạn hoặc tái dựng để phân tích, ghi quy trình, kiểm định trên dữ liệu giữ riêng và chỉ rõ ảnh nào là đầu ra xử lý. |
+
+Thao tác cắt, xoay, nén, chỉnh sáng, contrast, gamma, giả màu, ghép kênh hay khử nhiễu cần tái lập được. Áp dụng cùng quy trình cho các nhóm được so sánh, trừ khi có lý do phương pháp đã giải thích. Giữ tỷ lệ hình học, kiểm tra clipping và tránh làm mất tín hiệu. Nếu chỉnh từng kênh hoặc dùng phép biến đổi phi tuyến, ghi cụ thể để người đọc hiểu thang quan sát. Kiểm tra trùng lặp panel và đối chiếu từng vùng cắt với ảnh thô. Các chính sách ở nơi nộp có thể yêu cầu giao ảnh gốc theo mẫu riêng. [Hướng dẫn hình và dữ liệu blot/gel của PLOS ONE](https://journals.plos.org/plosone/s/figures) · [Hướng dẫn liêm chính hình ảnh của Nature](https://research-figure-guide.nature.com/figures/image-integrity/)
+
+## Sơ đồ phương pháp và hình tóm tắt
+
+- **Workflow nghiên cứu.** Biểu diễn đầu vào, nhóm đối chứng, bước đo hoặc xử lý, nhánh phát triển, tập xác nhận và điểm ra quyết định. Với sơ đồ số lượng mẫu, đối chiếu số ở từng nhánh với bảng sàng lọc và nêu nguyên nhân loại. Dùng sơ đồ báo cáo phù hợp nếu nghiên cứu thuộc loại có hướng dẫn. [Mẫu PRISMA cho tổng quan hệ thống](https://www.prisma-statement.org/prisma-2020-flow-diagram) · [Sơ đồ CONSORT 2025 cho thử nghiệm ngẫu nhiên](https://jamanetwork.com/journals/jama/fullarticle/2832868)
+- **Schematic phương pháp hoặc cơ chế.** Gắn nhãn thành phần, chiều mũi tên và quan hệ. Đường nét thể hiện cơ chế giả định cần được nhận biết rõ. Dùng tỷ lệ thật khi tỷ lệ là một phần của bằng chứng, hoặc ghi sơ đồ phi tỷ lệ. Với kiến trúc mô hình, phân biệt bước huấn luyện và suy luận, hình dạng dữ liệu, thuật ngữ và đơn vị.
+- **Graphical abstract.** Giới hạn vào câu hỏi, thiết kế và một kết quả đã kiểm chứng. Nêu kết quả trong phạm vi thiết kế, kèm đại lượng và đơn vị khi dùng con số. Chọn bố cục đọc rõ ở kích thước thumbnail và đáp ứng mẫu của hội nghị hoặc tạp chí.
+- **Minh họa dùng AI.** Chỉ cân nhắc khi chính sách nơi nộp cho phép và hình có chức năng minh họa. Ghi nguồn tài sản, quyền sử dụng, mức chỉnh sửa, công cụ và vai trò của AI. Dữ liệu quan sát, scale bar, đường phổ, tín hiệu, giá trị đo và ảnh đối chứng phải đến từ nguồn tương ứng. Vẽ sơ đồ và lớp chú giải bằng tài sản có thể chỉnh sửa để giữ nhãn, ký hiệu và nội dung đúng.
+
+## Chú thích, khả năng đọc và tệp giao
+
+- Đặt thứ tự panel theo lập luận. Khi có nhiều panel, thống nhất vị trí ký hiệu A/B/C và chiều đọc. Chú thích cho biết câu hỏi, nội dung từng panel, mẫu hoặc mốc thời gian, phương pháp tổng hợp, n, đơn vị, ý nghĩa màu/ký hiệu, loại khoảng, đối chứng và định nghĩa từ viết tắt. Ghi nguồn, phép biến đổi và bản quyền khi cần. Viết alt text ngắn về thông tin chính và cung cấp bảng số liệu có thể truy cập khi phù hợp.
+- Dùng màu cùng hình dấu, kiểu đường hoặc nhãn trực tiếp. Kiểm tra mô phỏng mù màu và bản xám. Dùng colormap tuần tự cho độ lớn, phân kỳ với tâm có ý nghĩa cho hai chiều, palette theo nhóm cho biến định danh. Đọc thang màu cùng dữ liệu thiếu và giá trị cực trị. [Tài liệu chọn colormap của Matplotlib](https://matplotlib.org/stable/users/explain/colors/colormaps.html)
+- Với plot và sơ đồ, giữ bản vector PDF/SVG và mã nguồn. PDF và SVG thuận tiện cho biên tập hoặc in khi nơi nộp chấp nhận. Với vi ảnh, ảnh hiện trường và raster, lấy kích thước pixel gốc làm giới hạn. Giữ PNG hoặc TIFF chất lượng phù hợp cho dữ liệu ảnh, dùng nén lossless khi có thể. Hình ghép có thể giữ chữ và scale bar dạng vector còn ảnh gốc nằm bên trong.
+- Đặt chiều rộng theo cột thật của nơi nộp. Kiểm tra kích thước chữ, độ dày đường, độ phân giải hữu hiệu và việc nhúng font ở đúng kích thước đó. DPI hữu hiệu bằng số pixel chia chiều dài khi đặt hình tính theo inch. Đọc quy định về DPI theo loại ảnh, chiều rộng, không gian màu, định dạng và vị trí caption trước khi tạo bản cuối. Quy định nộp thay đổi theo nơi, hình và giai đoạn. [Thông số nộp hình của PLOS ONE](https://journals.plos.org/plosone/s/figures)
+
+## Hồ sơ truy nguyên và kiểm tra
+
+Lưu cùng hình một hồ sơ panel có tối thiểu ID hình/panel, mệnh đề hình hỗ trợ, loại xuất xứ, ID tập dữ liệu và lần chạy, tệp nguồn hoặc bản ghi và hash, cột và quy tắc lọc, đơn vị độc lập, công thức tổng hợp, loại khoảng, phần mềm/tệp dựng hình và tham số. Với ảnh gốc, bổ sung trường quan sát, mã mẫu, thông số hiệu chuẩn, vùng cắt, quy tắc chọn ảnh, lịch sử chỉnh sửa và quyền công bố. Với minh họa, ghi nguồn tài sản và giấy phép. Hạn chế hồ sơ công khai ở các ID đã được phép chia sẻ.
+
+1. Phát lại từ nguồn và so các số, hướng hiệu ứng, mẫu số, mã nhóm, scale bar và n với bảng hay kết quả đã xác minh. So chéo hình với chú thích và mệnh đề trong bài.
+2. Mở PDF đã ghép và bản raster/vector nộp ở chiều rộng thật. Kiểm tra dấu trừ, ký hiệu, font, màu, kích thước chữ, nhãn panel, tránh cắt nét hoặc cắt nhãn. Với tổ hợp ghi rõ phần có thể xuất raster và phần cần giữ vector.
+3. Kiểm tra hình tương tự giữa bản chính và phụ lục để bắt trùng lặp hoặc đổi nhãn ngoài ý muốn. Nêu công khai những lần dùng lại cùng ảnh. Kiểm tra alt text, chú thích, nguồn, quyền nộp, bảo mật mẫu và tệp gốc trước khi đóng gói.
+

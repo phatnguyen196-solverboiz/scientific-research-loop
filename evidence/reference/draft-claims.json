@@ -1,0 +1,28 @@
+{
+  "spike_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.08064931711843555,
+    "display": "0.0806"
+  },
+  "clean_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": -6.501431767993672e-05,
+    "display": "-0.0001"
+  }
+}

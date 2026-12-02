@@ -1,0 +1,1 @@
+Two panels compare a moving-average baseline and selective screening. The reduction in error is greatest for sparse impulses and close to zero for Gaussian noise and adjacent bursts. The paired plot shows a lower error for the selected filter on each plotted sparse-impulse trace.

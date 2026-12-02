@@ -1,0 +1,23 @@
+{
+  "outcome": "supported",
+  "attempts": 2,
+  "reason": "One locked confirmation completed.",
+  "confirmation": true,
+  "confirmation_attempted": true,
+  "final_gates": [
+    {
+      "id": "spike_benefit",
+      "value": 0.07606537913405334,
+      "threshold": 0.035,
+      "operator": ">=",
+      "passed": true
+    },
+    {
+      "id": "clean_guard",
+      "value": -0.0001633778217942903,
+      "threshold": -0.002,
+      "operator": ">=",
+      "passed": true
+    }
+  ]
+}

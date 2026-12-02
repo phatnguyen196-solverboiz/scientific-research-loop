@@ -1,0 +1,10 @@
+{
+  "idea_id": "denoise",
+  "action": "stop",
+  "reason": "Registered outcome: supported. End this study.",
+  "rival": "Robustness may depend entirely on outliers being isolated.",
+  "decisive_test": "Replicate with independently acquired sensor recordings and natural faults.",
+  "falsifier": "Negligible benefit under adjacent bursts restricts the isolated-spike claim.",
+  "value_of_next_test": "A new measurement source would address external validity better than replaying the same seeds.",
+  "claim_scope": "Paired MAE within the registered conditions. Historical results are conditional on one measured series."
+}

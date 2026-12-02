@@ -1,0 +1,92 @@
+{
+  "run_id": "dev-002",
+  "split": "dev",
+  "method": "screen-mean5",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "observations": [
+    {
+      "condition": "gaussian",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.06671772178249871
+    },
+    {
+      "condition": "gaussian",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.06671772178249871
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.0
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": 0.0
+    },
+    {
+      "condition": "gaussian",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": 0.0
+    },
+    {
+      "condition": "gaussian",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.143244915563743
+    },
+    {
+      "condition": "impulse",
+      "metric": "baseline_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.16736842893387094
+    },
+    {
+      "condition": "impulse",
+      "metric": "candidate_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.07892961092443619
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.08843881800943476
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "lo95",
+      "unit": "amplitude",
+      "value": 0.0770838181630349
+    },
+    {
+      "condition": "impulse",
+      "metric": "mae_gain",
+      "stat": "hi95",
+      "unit": "amplitude",
+      "value": 0.09946217177856884
+    },
+    {
+      "condition": "impulse",
+      "metric": "without_final_mean_mae",
+      "stat": "mean",
+      "unit": "amplitude",
+      "value": 0.15319652239954218
+    }
+  ]
+}

@@ -1,0 +1,500 @@
+{
+  "spike_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.08064931711843555,
+    "display": "0.0806",
+    "locations": [
+      "Abstract",
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "spike_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "value": 0.07606537913405334,
+    "display": "0.0761",
+    "locations": [
+      "Abstract",
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "spike_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "amplitude",
+    "value": 0.08489668293908004,
+    "display": "0.0849",
+    "locations": [
+      "Abstract",
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "burst_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "burst",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.002564096819790295,
+    "display": "0.0026",
+    "locations": [
+      "Abstract",
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "bound_rejected": {
+    "run_id": "confirm-001",
+    "source_kind": "fault_challenge",
+    "artifact": "fault-diagnostics.json",
+    "sha256": "91eaca9b78ab3d7ca718ea8c34e9f49f2384d1fdcdf5b7bd9bee623d062093e8",
+    "json_pointer": "/counts/context_bound/invalid_rejected",
+    "generator": "evaluation/challenge.py",
+    "generator_sha256": "2952eee365e91faa2a8eb6f55bbf9ecdb2ea759ae91b327e4dd26c23540ac842",
+    "confirmation_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a",
+    "unit": "records",
+    "value": 9,
+    "display": "9",
+    "locations": [
+      "Abstract",
+      "Table 2. Deterministic outcomes on the designed fault set"
+    ]
+  },
+  "invalid_total": {
+    "run_id": "confirm-001",
+    "source_kind": "fault_challenge",
+    "artifact": "fault-diagnostics.json",
+    "sha256": "91eaca9b78ab3d7ca718ea8c34e9f49f2384d1fdcdf5b7bd9bee623d062093e8",
+    "json_pointer": "/invalid",
+    "generator": "evaluation/challenge.py",
+    "generator_sha256": "2952eee365e91faa2a8eb6f55bbf9ecdb2ea759ae91b327e4dd26c23540ac842",
+    "confirmation_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a",
+    "unit": "records",
+    "value": 9,
+    "display": "9",
+    "locations": [
+      "Abstract",
+      "Table 2. Deterministic outcomes on the designed fault set"
+    ]
+  },
+  "lookup_rejected": {
+    "run_id": "confirm-001",
+    "source_kind": "fault_challenge",
+    "artifact": "fault-diagnostics.json",
+    "sha256": "91eaca9b78ab3d7ca718ea8c34e9f49f2384d1fdcdf5b7bd9bee623d062093e8",
+    "json_pointer": "/counts/numeric_only/invalid_rejected",
+    "generator": "evaluation/challenge.py",
+    "generator_sha256": "2952eee365e91faa2a8eb6f55bbf9ecdb2ea759ae91b327e4dd26c23540ac842",
+    "confirmation_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a",
+    "unit": "records",
+    "value": 1,
+    "display": "1",
+    "locations": [
+      "Abstract",
+      "Table 2. Deterministic outcomes on the designed fault set"
+    ]
+  },
+  "first_spike_lo": {
+    "run_id": "dev-001",
+    "split": "dev",
+    "candidate_sha256": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+    "artifact": "runs/dev-001/results.json",
+    "sha256": "729d92fda64b6b32968366b02bf34f394a89ef7620f4a45e17cd0564142c0f94",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "value": 0.05939639514690575,
+    "display": "0.0594",
+    "locations": [
+      "Development and held-out results"
+    ]
+  },
+  "first_clean_lo": {
+    "run_id": "dev-001",
+    "split": "dev",
+    "candidate_sha256": "093832cd4980c2dfd11cca3d81a18961919eea44211b28b4325cc343d2fe1e25",
+    "artifact": "runs/dev-001/results.json",
+    "sha256": "729d92fda64b6b32968366b02bf34f394a89ef7620f4a45e17cd0564142c0f94",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "value": -0.01979691824033854,
+    "display": "-0.0198",
+    "locations": [
+      "Development and held-out results"
+    ]
+  },
+  "clean_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "gaussian",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.06787318750289491,
+    "display": "0.0679",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "clean_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "gaussian",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.06793820182057485,
+    "display": "0.0679",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "clean_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": -6.501431767993672e-05,
+    "display": "-0.0001",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "clean_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "value": -0.0001633778217942903,
+    "display": "-0.0002",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "clean_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "amplitude",
+    "value": 0.0,
+    "display": "0.0000",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "spike_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.16191707756732987,
+    "display": "0.1619",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "spike_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.0812677604488943,
+    "display": "0.0813",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "What the ablation explains"
+    ]
+  },
+  "burst_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "burst",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.2695355249881365,
+    "display": "0.2695",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "burst_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "burst",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.2669714281683462,
+    "display": "0.2670",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "burst_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "burst",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "value": 0.000596038548082705,
+    "display": "0.0006",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "burst_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "burst",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "amplitude",
+    "value": 0.004384496086628144,
+    "display": "0.0044",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "Figure 1"
+    ]
+  },
+  "sun_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "sunspots",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "value": 0.3426799977480919,
+    "display": "0.3427",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "sun_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "sunspots",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "value": 0.3045735328253415,
+    "display": "0.3046",
+    "locations": [
+      "Table 1. Paired error on the confirmation split",
+      "What the ablation explains"
+    ]
+  },
+  "sun_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "sunspots",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "value": 0.038106464922750403,
+    "display": "0.0381",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "sun_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "sunspots",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "reference_sd",
+    "value": 0.035375412747907536,
+    "display": "0.0354",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "sun_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "sunspots",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "reference_sd",
+    "value": 0.04069983904775106,
+    "display": "0.0407",
+    "locations": [
+      "Table 1. Paired error on the confirmation split"
+    ]
+  },
+  "spike_abl": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "impulse",
+    "metric": "without_final_mean_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "value": 0.1565196636881222,
+    "display": "0.1565",
+    "locations": [
+      "What the ablation explains"
+    ]
+  },
+  "sun_abl": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+    "artifact": "runs/confirm-001/results.json",
+    "sha256": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "condition": "sunspots",
+    "metric": "without_final_mean_mae",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "value": 0.192617039753594,
+    "display": "0.1926",
+    "locations": [
+      "What the ablation explains"
+    ]
+  },
+  "lookup_accepted": {
+    "run_id": "confirm-001",
+    "source_kind": "fault_challenge",
+    "artifact": "fault-diagnostics.json",
+    "sha256": "91eaca9b78ab3d7ca718ea8c34e9f49f2384d1fdcdf5b7bd9bee623d062093e8",
+    "json_pointer": "/counts/numeric_only/valid_accepted",
+    "generator": "evaluation/challenge.py",
+    "generator_sha256": "2952eee365e91faa2a8eb6f55bbf9ecdb2ea759ae91b327e4dd26c23540ac842",
+    "confirmation_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a",
+    "unit": "records",
+    "value": 2,
+    "display": "2",
+    "locations": [
+      "Table 2. Deterministic outcomes on the designed fault set"
+    ]
+  },
+  "valid_total": {
+    "run_id": "confirm-001",
+    "source_kind": "fault_challenge",
+    "artifact": "fault-diagnostics.json",
+    "sha256": "91eaca9b78ab3d7ca718ea8c34e9f49f2384d1fdcdf5b7bd9bee623d062093e8",
+    "json_pointer": "/valid",
+    "generator": "evaluation/challenge.py",
+    "generator_sha256": "2952eee365e91faa2a8eb6f55bbf9ecdb2ea759ae91b327e4dd26c23540ac842",
+    "confirmation_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a",
+    "unit": "records",
+    "value": 2,
+    "display": "2",
+    "locations": [
+      "Table 2. Deterministic outcomes on the designed fault set"
+    ]
+  },
+  "bound_accepted": {
+    "run_id": "confirm-001",
+    "source_kind": "fault_challenge",
+    "artifact": "fault-diagnostics.json",
+    "sha256": "91eaca9b78ab3d7ca718ea8c34e9f49f2384d1fdcdf5b7bd9bee623d062093e8",
+    "json_pointer": "/counts/context_bound/valid_accepted",
+    "generator": "evaluation/challenge.py",
+    "generator_sha256": "2952eee365e91faa2a8eb6f55bbf9ecdb2ea759ae91b327e4dd26c23540ac842",
+    "confirmation_receipt_sha256": "35a57e70db7623de3f229c087ce0ff6e1048739c46b20434df9380021d7ca54a",
+    "unit": "records",
+    "value": 2,
+    "display": "2",
+    "locations": [
+      "Table 2. Deterministic outcomes on the designed fault set"
+    ]
+  }
+}

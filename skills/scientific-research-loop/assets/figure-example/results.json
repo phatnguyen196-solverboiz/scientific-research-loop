@@ -1,0 +1,50 @@
+{
+  "size_mm": [
+    180,
+    102
+  ],
+  "ncols": 2,
+  "dpi": 350,
+  "audit_profile": "publication",
+  "export_panel_data": true,
+  "alt_text": "Two panels compare a moving-average baseline and selective screening. The reduction in error is greatest for sparse impulses and close to zero for Gaussian noise and adjacent bursts. The paired plot shows a lower error for the selected filter on each plotted sparse-impulse trace.",
+  "caption": "Effect of selective screening on held-out synthetic signals. Positive paired gain means lower MAE with the selected method. Interpret all scores in signal amplitude units. Each condition has 96 independently seeded traces.",
+  "panels": [
+    {
+      "kind": "interval",
+      "source": "estimates.csv",
+      "provenance": "confirm-001/results.json with full precision; see data-provenance.json.",
+      "unit_of_analysis": "One reported summary per condition, estimated from 96 independently seeded synthetic traces.",
+      "title": "Paired MAE gain",
+      "label": "condition",
+      "y": "gain",
+      "low": "lo95",
+      "high": "hi95",
+      "xlabel": "Baseline MAE minus selected MAE",
+      "reference_x": 0,
+      "expected_n": 3,
+      "uncertainty": {"kind":"confidence","level":0.95,"method":"Paired percentile bootstrap resampling whole traces."},
+      "caption": "Point estimates and paired 95% percentile bootstrap intervals. Bootstrap resampling uses whole traces."
+    },
+    {
+      "kind": "paired",
+      "source": "paired-data.csv",
+      "provenance": "confirm-001/per_series.csv, filtered to the three synthetic conditions; see data-provenance.json.",
+      "unit_of_analysis": "An independently seeded synthetic trace within each condition.",
+      "title": "Sparse-impulse MAE by trace",
+      "where": {
+        "condition": "Sparse impulses"
+      },
+      "id": "seed",
+      "left": "baseline_mae",
+      "right": "candidate_mae",
+      "labels": [
+        "Baseline",
+        "Selected"
+      ],
+      "ylabel": "MAE (amplitude)",
+      "expected_n": 96,
+      "caption": "Each segment joins measurements on the same trace. Opacity helps show overlapping observations."
+    }
+  ]
+}

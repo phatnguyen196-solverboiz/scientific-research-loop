@@ -1,0 +1,172 @@
+{
+  "size_mm": [
+    180,
+    210
+  ],
+  "ncols": 2,
+  "dpi": 300,
+  "audit_profile": "publication",
+  "export_panel_data": true,
+  "formats": [
+    "pdf",
+    "svg",
+    "png"
+  ],
+  "caption": "Scientific plotting examples. Panels A–G draw from the denoising confirmation ledger. Panel H documents display of an archived observational reference series. Review the individual caption and provenance record before reuse.",
+  "panels": [
+    {
+      "kind": "scatter",
+      "source": "paired-data.csv",
+      "provenance": "confirm-001/per_series.csv, filtered to the three synthetic conditions; see data-provenance.json.",
+      "unit_of_analysis": "An independently seeded synthetic trace within each condition.",
+      "title": "Baseline vs selected error",
+      "where": {
+        "condition": "Sparse impulses"
+      },
+      "x": "baseline_mae",
+      "y": "candidate_mae",
+      "xlabel": "Baseline MAE (amplitude)",
+      "ylabel": "Selected MAE (amplitude)",
+      "caption": "One point per sparse-impulse trace."
+    },
+    {
+      "kind": "histogram",
+      "source": "paired-data.csv",
+      "provenance": "confirm-001/per_series.csv, filtered to the three synthetic conditions; see data-provenance.json.",
+      "unit_of_analysis": "An independently seeded synthetic trace within each condition.",
+      "title": "Error distributions",
+      "where": {
+        "condition": [
+          "Sparse impulses",
+          "Gaussian only"
+        ]
+      },
+      "group": "condition",
+      "order": [
+        "Gaussian only",
+        "Sparse impulses"
+      ],
+      "y": "candidate_mae",
+      "bins": 15,
+      "xlabel": "Selected MAE (amplitude)",
+      "ylabel": "Trace count",
+      "caption": "Gaussian-only and sparse-impulse groups share the same bin edges."
+    },
+    {
+      "kind": "box",
+      "source": "paired-data.csv",
+      "provenance": "confirm-001/per_series.csv, filtered to the three synthetic conditions; see data-provenance.json.",
+      "unit_of_analysis": "An independently seeded synthetic trace within each condition.",
+      "title": "Paired gains by condition",
+      "category_labels": {
+        "Gaussian only": "Gaussian",
+        "Sparse impulses": "Sparse\nimpulses",
+        "Adjacent bursts": "Adjacent\nbursts"
+      },
+      "where": {
+        "condition": [
+          "Sparse impulses",
+          "Adjacent bursts",
+          "Gaussian only"
+        ]
+      },
+      "group": "condition",
+      "order": [
+        "Gaussian only",
+        "Sparse impulses",
+        "Adjacent bursts"
+      ],
+      "y": "gain",
+      "ylabel": "MAE gain (amplitude)",
+      "reference_y": 0,
+      "caption": "Boxes show median and quartiles, with whiskers at standard 1.5 IQR limits and raw observations overlaid. Horizontal jitter only separates points."
+    },
+    {
+      "kind": "violin",
+      "source": "paired-data.csv",
+      "provenance": "confirm-001/per_series.csv, filtered to the three synthetic conditions; see data-provenance.json.",
+      "unit_of_analysis": "An independently seeded synthetic trace within each condition.",
+      "title": "Selected MAE distributions",
+      "where": {
+        "condition": [
+          "Sparse impulses",
+          "Adjacent bursts"
+        ]
+      },
+      "group": "condition",
+      "order": [
+        "Sparse impulses",
+        "Adjacent bursts"
+      ],
+      "y": "candidate_mae",
+      "ylabel": "Selected MAE (amplitude)",
+      "caption": "Density shapes and raw values for two perturbations. The width reflects estimated density within each group."
+    },
+    {
+      "kind": "bar",
+      "source": "estimates.csv",
+      "provenance": "confirm-001/results.json with full precision; see data-provenance.json.",
+      "unit_of_analysis": "One reported summary per condition, estimated from 96 independently seeded synthetic traces.",
+      "title": "Average selected error",
+      "category_labels": {
+        "Gaussian only": "Gaussian",
+        "Sparse impulses": "Sparse\nimpulses",
+        "Adjacent bursts": "Adjacent\nbursts"
+      },
+      "label": "condition",
+      "y": "selected",
+      "ylabel": "Mean MAE (amplitude)",
+      "caption": "Descriptive group means. Paired uncertainty is reported in the results figure."
+    },
+    {
+      "kind": "heatmap",
+      "source": "estimates.csv",
+      "provenance": "confirm-001/results.json with full precision; see data-provenance.json.",
+      "unit_of_analysis": "One reported summary per condition, estimated from 96 independently seeded synthetic traces.",
+      "title": "Error by method and condition",
+      "label": "condition",
+      "columns": [
+        "baseline",
+        "selected",
+        "screen"
+      ],
+      "column_labels": [
+        "Baseline",
+        "Selected",
+        "Screen only"
+      ],
+      "color_label": "Mean MAE",
+      "vmin": 0,
+      "cmap": "cividis",
+      "caption": "Every cell uses the same color scale. Each input is a measured summary in amplitude units."
+    },
+    {
+      "kind": "interval",
+      "source": "estimates.csv",
+      "provenance": "confirm-001/results.json with full precision; see data-provenance.json.",
+      "unit_of_analysis": "One reported summary per condition, estimated from 96 independently seeded synthetic traces.",
+      "title": "Paired gains with uncertainty",
+      "uncertainty": {"kind":"confidence","level":0.95,"method":"Paired percentile bootstrap resampling whole traces."},
+      "label": "condition",
+      "y": "gain",
+      "low": "lo95",
+      "high": "hi95",
+      "reference_x": 0,
+      "xlabel": "MAE gain (amplitude)",
+      "caption": "Paired 95% percentile bootstrap intervals."
+    },
+    {
+      "kind": "line",
+      "title": "Historical sunspot reference",
+      "source": "reference-sunspots.csv",
+      "provenance": "Public-domain NGDC annual observations distributed by statsmodels v0.14.4; see data-provenance.json.",
+      "unit_of_analysis": "One archived annual reference value.",
+      "x": "YEAR",
+      "y": "SUNACTIVITY",
+      "xlabel": "Year",
+      "ylabel": "Annual sunspot number",
+      "expected_n": 309,
+      "caption": "Archived annual observations from 1700 to 2008. These observations are a reference shape for the experiment."
+    }
+  ]
+}

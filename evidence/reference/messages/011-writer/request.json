@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "role": "writer",
+  "instructions": "Write a title, abstract, introduction, methods, results, discussion, limitations, conclusion and disclosure from the supplied protocol, verified observations and final scientific review. Use [@source_id] for entries in the supplied bibliography. Cite quantitative outcomes only with registered [[claim_id]] tokens. Write an inconclusive report when confirmation failed or was not reached. Return these nine string fields.",
+  "input": {
+    "outcome": "supported",
+    "history": [
+      {
+        "run_id": "dev-001",
+        "method": "median5.json",
+        "proposal": {
+          "method_file": "methods/median5.json",
+          "change": "Replace the moving average by a median.",
+          "expected_observation": "Resistance to isolated impulses.",
+          "failure_interpretation": "An unconditional median may degrade Gaussian-only precision."
+        },
+        "critic": {
+          "verdict": "revise",
+          "reason": "Failed gates: clean_guard",
+          "counterexample": "Adjacent spikes can agree with their local median. Examine the registered burst condition."
+        },
+        "gates": [
+          {
+            "id": "spike_benefit",
+            "value": 0.05939639514690575,
+            "threshold": 0.035,
+            "operator": ">=",
+            "passed": true
+          },
+          {
+            "id": "clean_guard",
+            "value": -0.01979691824033854,
+            "threshold": -0.002,
+            "operator": ">=",
+            "passed": false
+          }
+        ],
+        "lead": {
+          "idea_id": "denoise",
+          "ranking": [],
+          "rival": "Extra smoothing alone may explain apparent improvement.",
+          "decisive_test": "Compare with a moving average on identical inputs and remove final smoothing.",
+          "falsifier": "A clean-noise loss above the registered tolerance or weak held-out gain defeats the joint claim.",
+          "value_of_next_test": "A cheap paired development test isolates clean-data degradation before one confirmation.",
+          "claim_scope": "Known reference curves under the registered perturbations; field sensor accuracy remains open.",
+          "action": "revise",
+          "reason": "Retain the failed gate and test selective impulse correction."
+        }
+      },
+      {
+        "run_id": "dev-002",
+        "method": "screen-mean5.json",
+        "proposal": {
+          "method_file": "methods/screen-mean5.json",
+          "change": "Replace samples far from a local median, then apply the original moving average.",
+          "expected_observation": "Preserve clean smoothing while reducing isolated spikes.",
+          "failure_interpretation": "Adjacent outliers can evade the local detector."
+        },
+        "critic": {
+          "verdict": "advance",
+          "reason": "Both prespecified development bounds passed.",
+          "counterexample": "Adjacent spikes can agree with their local median. Examine the registered burst condition."
+        },
+        "gates": [
+          {
+            "id": "spike_benefit",
+            "value": 0.0770838181630349,
+            "threshold": 0.035,
+            "operator": ">=",
+            "passed": true
+          },
+          {
+            "id": "clean_guard",
+            "value": 0.0,
+            "threshold": -0.002,
+            "operator": ">=",
+            "passed": true
+          }
+        ],
+        "lead": {
+          "idea_id": "denoise",
+          "ranking": [],
+          "rival": "Extra smoothing alone may explain apparent improvement.",
+          "decisive_test": "Compare with a moving average on identical inputs and remove final smoothing.",
+          "falsifier": "A clean-noise loss above the registered tolerance or weak held-out gain defeats the joint claim.",
+          "value_of_next_test": "A cheap paired development test isolates clean-data degradation before one confirmation.",
+          "claim_scope": "Known reference curves under the registered perturbations; field sensor accuracy remains open.",
+          "action": "advance",
+          "reason": "Both development gates passed; freeze this version."
+        }
+      }
+    ],
+    "claim_keys": [
+      "spike_base",
+      "spike_method",
+      "spike_gain",
+      "spike_lo",
+      "spike_hi",
+      "spike_abl",
+      "clean_base",
+      "clean_method",
+      "clean_gain",
+      "clean_lo",
+      "clean_hi",
+      "clean_abl",
+      "burst_base",
+      "burst_method",
+      "burst_gain",
+      "burst_lo",
+      "burst_hi",
+      "burst_abl",
+      "sun_base",
+      "sun_method",
+      "sun_gain",
+      "sun_lo",
+      "sun_hi",
+      "sun_abl",
+      "first_clean_lo",
+      "first_spike_lo"
+    ],
+    "confirmed": true,
+    "confirmation_attempted": true,
+    "protocol": {
+      "study_id": "paired-denoising-v1",
+      "idea_id": "denoise",
+      "question": "Does a candidate reduce paired MAE under sparse impulse noise while preserving the baseline performance under Gaussian noise?",
+      "baseline": "Centred five-point moving average with edge replication; common three-point trim at both ends.",
+      "selection_rule": "Freeze the first candidate in the development sequence that passes both gates and receives an advance decision. Stop after three development trials or one confirmation.",
+      "runner": "simulate.py",
+      "frozen_files": [
+        "data/sunspots.csv",
+        "claims.json"
+      ],
+      "max_dev_runs": 3,
+      "trial_timeout_seconds": 120,
+      "split_design": {
+        "dev": {
+          "first_seed": 2000,
+          "count": 32
+        },
+        "confirm": {
+          "first_seed": 8000,
+          "count": 96
+        }
+      },
+      "simulation": {
+        "length": 160,
+        "sigma": 0.18,
+        "impulse_probability": 0.07,
+        "amplitude_range": [
+          1.5,
+          2.5
+        ],
+        "trim": 3,
+        "bootstrap_draws": 2000
+      },
+      "gates": [
+        {
+          "id": "spike_benefit",
+          "condition": "impulse",
+          "metric": "mae_gain",
+          "stat": "lo95",
+          "unit": "amplitude",
+          "operator": ">=",
+          "threshold": 0.035
+        },
+        {
+          "id": "clean_guard",
+          "condition": "gaussian",
+          "metric": "mae_gain",
+          "stat": "lo95",
+          "unit": "amplitude",
+          "operator": ">=",
+          "threshold": -0.002
+        }
+      ],
+      "external": "Secondary only. Historical annual sunspot observations, standardized over the fixed 1700–2008 series; each seed adds independent artificial errors. No tuning or astrophysical inference.",
+      "sensitivity": "A paired two-adjacent-sample burst condition and removal of the smoothing stage are reserved for confirmation. Intervals quantify noise/trace variation, with no simultaneous-coverage claim."
+    },
+    "bibliography": {
+      "ifargan": {
+        "text": "T. Ifargan, L. Hafner, M. Kern, O. Alcalay and R. Kishony. Autonomous LLM-Driven Research: From Data to Human-Verifiable Research Papers. NEJM AI, 2025.",
+        "label": "doi:10.1056/AIoa2400555",
+        "url": "https://doi.org/10.1056/AIoa2400555"
+      },
+      "yamada": {
+        "text": "Y. Yamada et al. The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search. 2025.",
+        "label": "arXiv:2504.08066",
+        "url": "https://arxiv.org/abs/2504.08066"
+      },
+      "song": {
+        "text": "Y. Song et al. PaperOrchestra: A Multi-Agent Framework for Automated AI Research Paper Writing. 2026.",
+        "label": "arXiv:2604.05018",
+        "url": "https://arxiv.org/abs/2604.05018"
+      },
+      "alfaqeeh": {
+        "text": "M. Alfaqeeh et al. Beyond fabrication: Misattributed numbers in papers written by AI research agents. 2026.",
+        "label": "arXiv:2610.38691",
+        "url": "https://arxiv.org/abs/2610.38691"
+      },
+      "morris": {
+        "text": "T. P. Morris, I. R. White and M. J. Crowther. Using simulation studies to evaluate statistical methods. Statistics in Medicine 38, 2074–2102, 2019.",
+        "label": "doi:10.1002/sim.8086",
+        "url": "https://doi.org/10.1002/sim.8086"
+      },
+      "efron": {
+        "text": "B. Efron. Bootstrap Methods: Another Look at the Jackknife. Annals of Statistics 7, 1–26, 1979.",
+        "label": "doi:10.1214/aos/1176344552",
+        "url": "https://doi.org/10.1214/aos/1176344552"
+      },
+      "sunspots": {
+        "text": "Statsmodels contributors. Yearly sunspots data 1700–2008. Public-domain NGDC annual observations, statsmodels v0.14.4 dataset.",
+        "label": "Versioned data and provenance",
+        "url": "https://github.com/statsmodels/statsmodels/tree/v0.14.4/statsmodels/datasets/sunspots"
+      }
+    },
+    "observations": [
+      {
+        "condition": "gaussian",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.06787318750289491
+      },
+      {
+        "condition": "gaussian",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.06793820182057485
+      },
+      {
+        "condition": "gaussian",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": -6.501431767993672e-05
+      },
+      {
+        "condition": "gaussian",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "amplitude",
+        "value": -0.0001633778217942903
+      },
+      {
+        "condition": "gaussian",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "amplitude",
+        "value": 0.0
+      },
+      {
+        "condition": "gaussian",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.14474826565452303
+      },
+      {
+        "condition": "impulse",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.16191707756732987
+      },
+      {
+        "condition": "impulse",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.0812677604488943
+      },
+      {
+        "condition": "impulse",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.08064931711843555
+      },
+      {
+        "condition": "impulse",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "amplitude",
+        "value": 0.07606537913405334
+      },
+      {
+        "condition": "impulse",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "amplitude",
+        "value": 0.08489668293908004
+      },
+      {
+        "condition": "impulse",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.1565196636881222
+      },
+      {
+        "condition": "burst",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.2695355249881365
+      },
+      {
+        "condition": "burst",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.2669714281683462
+      },
+      {
+        "condition": "burst",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.002564096819790295
+      },
+      {
+        "condition": "burst",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "amplitude",
+        "value": 0.000596038548082705
+      },
+      {
+        "condition": "burst",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "amplitude",
+        "value": 0.004384496086628144
+      },
+      {
+        "condition": "burst",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "amplitude",
+        "value": 0.3662263999081818
+      },
+      {
+        "condition": "sunspots",
+        "metric": "baseline_mae",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.3426799977480919
+      },
+      {
+        "condition": "sunspots",
+        "metric": "candidate_mae",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.3045735328253415
+      },
+      {
+        "condition": "sunspots",
+        "metric": "mae_gain",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.038106464922750403
+      },
+      {
+        "condition": "sunspots",
+        "metric": "mae_gain",
+        "stat": "lo95",
+        "unit": "reference_sd",
+        "value": 0.035375412747907536
+      },
+      {
+        "condition": "sunspots",
+        "metric": "mae_gain",
+        "stat": "hi95",
+        "unit": "reference_sd",
+        "value": 0.04069983904775106
+      },
+      {
+        "condition": "sunspots",
+        "metric": "without_final_mean_mae",
+        "stat": "mean",
+        "unit": "reference_sd",
+        "value": 0.192617039753594
+      }
+    ],
+    "lead_review": {
+      "idea_id": "denoise",
+      "action": "stop",
+      "reason": "Registered outcome: supported. End this study.",
+      "rival": "Robustness may depend entirely on outliers being isolated.",
+      "decisive_test": "Replicate with independently acquired sensor recordings and natural faults.",
+      "falsifier": "Negligible benefit under adjacent bursts restricts the isolated-spike claim.",
+      "value_of_next_test": "A new measurement source would address external validity better than replaying the same seeds.",
+      "claim_scope": "Paired MAE within the registered conditions. Historical results are conditional on one measured series."
+    }
+  }
+}

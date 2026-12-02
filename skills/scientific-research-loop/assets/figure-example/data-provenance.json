@@ -1,0 +1,10 @@
+{
+  "confirmation_id": "confirm-001",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "sources": {
+    "evidence/reference/runs/confirm-001/results.json": "45ce74a6d48be778093373e22d2306312b099b4507af752ca72eb0df85ca907e",
+    "evidence/reference/runs/confirm-001/per_series.csv": "3be51c2f0f981bee4eb26d7f4bc43de39488bbea91a2dd389cb39205d880b260",
+    "studies/denoising/data/sunspots.csv": "f67889b1d9002cd5227f0e0ef54e35b419cdd85a31279adef6f73fb41e5c0a9b"
+  },
+  "derivation": "Only the three synthetic signal conditions are displayed in the paired experiment. Display labels replace condition IDs. Estimates and interval endpoints are copied at full precision. The PGM is generated here and conveys no observations."
+}

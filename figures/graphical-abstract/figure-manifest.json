@@ -1,0 +1,126 @@
+{
+  "schema": 2,
+  "audit_profile": "publication",
+  "matplotlib": "3.10.8",
+  "numpy": "2.3.5",
+  "recipe_sha256": "45890b0f3fe226499f0ba60416fcb498a40861dba0ddbd4e981409efc96034ce",
+  "size_mm": [
+    180,
+    88
+  ],
+  "dpi": 350,
+  "panels": [
+    {
+      "panel": "A",
+      "kind": "diagram",
+      "spec": {
+        "kind": "diagram",
+        "title": "Study design",
+        "caption": "Schematic of the three main steps. The boxes describe decisions and carry no measurements.",
+        "nodes": [
+          {
+            "id": "question",
+            "label": "Test selective screening\nagainst a moving average",
+            "x": 0.13,
+            "y": 0.7,
+            "w": 0.74,
+            "h": 0.2
+          },
+          {
+            "id": "develop",
+            "label": "Revise using development data\nand lock the selected filter",
+            "x": 0.13,
+            "y": 0.4,
+            "w": 0.74,
+            "h": 0.2
+          },
+          {
+            "id": "confirm",
+            "label": "Evaluate on held-out traces\nwith control and stress tests",
+            "x": 0.13,
+            "y": 0.1,
+            "w": 0.74,
+            "h": 0.2
+          }
+        ],
+        "edges": [
+          {
+            "from": "question",
+            "from_side": "bottom",
+            "to": "develop",
+            "to_side": "top"
+          },
+          {
+            "from": "develop",
+            "from_side": "bottom",
+            "to": "confirm",
+            "to_side": "top"
+          }
+        ]
+      },
+      "evidence": "schematic"
+    },
+    {
+      "panel": "B",
+      "kind": "interval",
+      "spec": {
+        "kind": "interval",
+        "title": "Held-out estimates",
+        "source": "estimates.csv",
+        "provenance": "confirm-001/results.json at full precision. See data-provenance.json.",
+        "unit_of_analysis": "One summary per condition over 96 independently seeded synthetic traces.",
+        "label": "condition",
+        "y": "gain",
+        "low": "lo95",
+        "high": "hi95",
+        "reference_x": 0,
+        "expected_n": 3,
+        "uncertainty": {
+          "kind": "confidence",
+          "level": 0.95,
+          "method": "Paired percentile bootstrap resampling whole traces."
+        },
+        "xlabel": "Paired reduction in MAE (amplitude)",
+        "caption": "Points show mean paired reduction. Bars show 95% paired bootstrap intervals. Positive reductions favor the selected filter."
+      },
+      "source": "estimates.csv",
+      "sha256": "2085efe53ca12e1b7228f63fe7b24169caaab84c3f81b32f220e9482cf9734de",
+      "evidence": "data",
+      "data_rows": 3,
+      "source_rows": 3,
+      "row_numbers": [
+        1,
+        2,
+        3
+      ],
+      "input_ranges": {
+        "x": [
+          -0.0001633778217942903,
+          0.08489668293908004
+        ]
+      },
+      "outside_display": {},
+      "axis_limits": {
+        "x": [
+          -0.004416380859838007,
+          0.08914968597712375
+        ],
+        "y": [
+          2.1,
+          -0.1
+        ]
+      },
+      "data_file": "panel-B-data.csv"
+    }
+  ],
+  "files": {
+    "alt-text.txt": "79261fb92532daad209e3c0e3869c7b77a975c00bc40c343e8c045049a374b0f",
+    "caption.md": "a9be617a35a7eb4f3e05b68f69cd4360069f494afba326eb436d2384fffc8475",
+    "figure.pdf": "2a1d47dabde788f7ad3578bd3b7aae24d23ec8fa8e206d9787a7d276b272e3ab",
+    "figure.png": "1c6d0fcec26aa6b35f2fe11185ab2962950ed2cfafda27d1f0931a6447b04fea",
+    "figure.svg": "c53e0939a109841ff9d055c4fc0b87f41369b6457fa0dfd0ba2cafe39c31db88",
+    "figure.tiff": "2d4de8f369d12a232f4e66d9f6f9da2c09bf13fdcf4cee6a8007cf4b0e1b0cde",
+    "panel-B-data.csv": "e6e7daca47df2a617c9cb87827dcaf9ad6581269257fa8b70e3aa5255fab8671",
+    "recipe.json": "45890b0f3fe226499f0ba60416fcb498a40861dba0ddbd4e981409efc96034ce"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "study_id": "paired-denoising-v1",
+  "files": {
+    "claims.json": "5ffadc2541007b62daf278145d48ed408a2596d531a663a92f1a62ed1cc324eb",
+    "data/sunspots.csv": "f67889b1d9002cd5227f0e0ef54e35b419cdd85a31279adef6f73fb41e5c0a9b",
+    "protocol.json": "ad7b828d07ac8fd567469f56aac0c9c38ca8541aa843c66e489b138a4f4b4d14",
+    "simulate.py": "4d47c30a2b2a64588d53eb8aafe6046614f12aea8c01311e827a9e185e1cbfec"
+  }
+}

@@ -1,0 +1,1 @@
+The workflow qualifies a denoising filter before evaluating it once on held-out traces. The reduction in error is substantial for sparse impulses and small for the adjacent-burst stress test.

@@ -1,0 +1,236 @@
+{
+  "spike_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "impulse",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "spike_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "impulse",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "spike_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "spike_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "spike_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "spike_abl": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "impulse",
+    "metric": "without_final_mean_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "clean_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "gaussian",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "clean_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "gaussian",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "clean_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "clean_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "clean_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "clean_abl": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "gaussian",
+    "metric": "without_final_mean_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "burst_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "burst",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "burst_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "burst",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "burst_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "burst",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "burst_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "burst",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "burst_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "burst",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "burst_abl": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "burst",
+    "metric": "without_final_mean_mae",
+    "stat": "mean",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "sun_base": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "sunspots",
+    "metric": "baseline_mae",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "digits": 4
+  },
+  "sun_method": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "sunspots",
+    "metric": "candidate_mae",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "digits": 4
+  },
+  "sun_gain": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "sunspots",
+    "metric": "mae_gain",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "digits": 4
+  },
+  "sun_lo": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "sunspots",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "reference_sd",
+    "digits": 4
+  },
+  "sun_hi": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "sunspots",
+    "metric": "mae_gain",
+    "stat": "hi95",
+    "unit": "reference_sd",
+    "digits": 4
+  },
+  "sun_abl": {
+    "run_id": "confirm-001",
+    "split": "confirm",
+    "condition": "sunspots",
+    "metric": "without_final_mean_mae",
+    "stat": "mean",
+    "unit": "reference_sd",
+    "digits": 4
+  },
+  "first_clean_lo": {
+    "run_id": "dev-001",
+    "split": "dev",
+    "condition": "gaussian",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "digits": 4
+  },
+  "first_spike_lo": {
+    "run_id": "dev-001",
+    "split": "dev",
+    "condition": "impulse",
+    "metric": "mae_gain",
+    "stat": "lo95",
+    "unit": "amplitude",
+    "digits": 4
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "size_mm": [180, 88],
+  "ncols": 2,
+  "dpi": 350,
+  "audit_profile": "publication",
+  "export_panel_data": true,
+  "alt_text": "The workflow qualifies a denoising filter before evaluating it once on held-out traces. The reduction in error is substantial for sparse impulses and small for the adjacent-burst stress test.",
+  "caption": "Graphical abstract of the held-out denoising study. The left side depicts the research design. The right side gives estimated gains and paired percentile intervals under three controlled perturbations.",
+  "panels": [
+    {
+      "kind": "diagram",
+      "title": "Study design",
+      "caption": "Schematic of the three main steps. The boxes describe decisions and carry no measurements.",
+      "nodes": [
+        {"id": "question", "label": "Test selective screening\nagainst a moving average", "x": 0.13, "y": 0.70, "w": 0.74, "h": 0.20},
+        {"id": "develop", "label": "Revise using development data\nand lock the selected filter", "x": 0.13, "y": 0.40, "w": 0.74, "h": 0.20},
+        {"id": "confirm", "label": "Evaluate on held-out traces\nwith control and stress tests", "x": 0.13, "y": 0.10, "w": 0.74, "h": 0.20}
+      ],
+      "edges": [
+        {"from": "question", "from_side": "bottom", "to": "develop", "to_side": "top"},
+        {"from": "develop", "from_side": "bottom", "to": "confirm", "to_side": "top"}
+      ]
+    },
+    {
+      "kind": "interval",
+      "title": "Held-out estimates",
+      "source": "estimates.csv",
+      "provenance": "confirm-001/results.json at full precision. See data-provenance.json.",
+      "unit_of_analysis": "One summary per condition over 96 independently seeded synthetic traces.",
+      "label": "condition",
+      "y": "gain",
+      "low": "lo95",
+      "high": "hi95",
+      "reference_x": 0,
+      "expected_n": 3,
+      "uncertainty": {"kind":"confidence","level":0.95,"method":"Paired percentile bootstrap resampling whole traces."},
+      "xlabel": "Paired reduction in MAE (amplitude)",
+      "caption": "Points show mean paired reduction. Bars show 95% paired bootstrap intervals. Positive reductions favor the selected filter."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "run_id": "dev-002",
+  "split": "dev",
+  "reason": "Replace samples far from a local median, then apply the original moving average.",
+  "candidate_sha256": "c8d856cbab629b7b358e375e30c71c620c37d3b535ba55ddfb50b85cf690ce50",
+  "protocol_sha256": "15e6b901c5f498401f84acbba39d81f6e2e9b7d391ef52a82c34025eb4f97c04",
+  "python": "3.12.14",
+  "platform": "Windows-10-10.0.19045-SP0",
+  "runner": "simulate.py"
+}
